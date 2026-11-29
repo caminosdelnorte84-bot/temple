@@ -41,8 +41,8 @@
       "talles": ["S", "M", "L", "XL", "XXL"],
       "colores": ["Azul Marino", "Blanco"]
     },
-    "imagen": "/images/placeholder.jpg",
-    "imagenHover": "/images/placeholder.jpg"
+    "imagen": "/images/chomba1.jpg",
+    "imagenHover": "/images/chomba2.webp"
   },
   {
     "id": "gorra-01",
