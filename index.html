@@ -32,11 +32,18 @@
             animation: fadeIn 1.2s ease-out forwards;
         }
         .logo {
-            max-width: 90%;
-            max-height: 300px;
-            object-fit: contain;
-            margin-bottom: 2rem;
+            max-width: 250px; /* Logo más pequeño y manejable */
+            width: 100%;
+            height: auto;
+            margin-bottom: 1rem;
             animation-delay: 0.2s;
+        }
+        /* Ocultar iconos de imagen rota */
+        img {
+            object-fit: contain;
+        }
+        img[src=""] {
+            display: none;
         }
         h1 {
             display: none; /* Ocultamos el texto ya que usamos el logo */
