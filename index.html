@@ -124,7 +124,7 @@
                     item.innerHTML = `
                         <img src="${product.imagen}"
                              alt="${product.nombre}"
-                             style="width:100%; cursor:pointer; transition: opacity 0.3s;"
+                             style="width:100%; cursor:pointer; transition: opacity 0.5s ease-in-out; will-change: opacity;"
                              onmouseover="this.src='${product.imagenHover}'"
                              onmouseout="this.src='${product.imagen}'">
                         <h3>${product.nombre}</h3>
