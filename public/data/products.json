@@ -26,8 +26,8 @@
       "talles": ["M", "L", "XL"],
       "colores": ["Gris", "Negro"]
     },
-    "imagen": "/images/placeholder.jpg",
-    "imagenHover": "/images/placeholder.jpg"
+    "imagen": "/images/over1.jpg",
+    "imagenHover": "/images/over2.jpg"
   },
   {
     "id": "chomba-pique-01",
