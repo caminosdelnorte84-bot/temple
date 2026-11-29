@@ -1,0 +1,16 @@
+[
+  {
+    "id": "remera-essential-01",
+    "nombre": "Remera Essential",
+    "descripcion": "Diseño atemporal con corte anatómico.",
+    "especificaciones": {
+      "material": "100% Algodón Orgánico GOTS",
+      "gramaje": "180 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL"],
+      "colores": ["Negro", "Blanco"]
+    },
+    "imagen": "/images/remera-01.jpg"
+  }
+]
