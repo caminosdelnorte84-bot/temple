@@ -145,7 +145,17 @@
                              onmouseover="this.src='${product.imagenHover}'"
                              onmouseout="this.src='${product.imagen}'">
                         <h3>${product.nombre}</h3>
-                        <p style="font-size: 0.8rem; opacity: 0.7;">${product.especificaciones.material}</p>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 0.5rem;">${product.especificaciones.material}</p>
+                        ${product.historia ? `<p style="font-size: 0.75rem; opacity: 0.5; font-style: italic; margin-bottom: 1rem;">${product.historia}</p>` : ''}
+
+                        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem;">
+                            <select style="background: #222; color: #fff; border: 1px solid #444; padding: 0.3rem;">
+                                ${product.opciones.talles.map(talle => `<option value="${talle}">${talle}</option>`).join('')}
+                            </select>
+                            <select style="background: #222; color: #fff; border: 1px solid #444; padding: 0.3rem;">
+                                ${product.opciones.colores.map(color => `<option value="${color}">${color}</option>`).join('')}
+                            </select>
+                        </div>
                     `;
                     catalog.appendChild(item);
                 });

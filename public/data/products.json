@@ -3,6 +3,7 @@
     "id": "remera-essential-01",
     "nombre": "Remera Essential",
     "descripcion": "Diseño atemporal con corte anatómico.",
+    "historia": "Confeccionada con algodón orgánico de fibra larga, seleccionada por su suavidad superior y durabilidad excepcional.",
     "especificaciones": {
       "material": "100% Algodón Orgánico GOTS",
       "gramaje": "180 GSM"
@@ -18,6 +19,7 @@
     "id": "remera-oversize-01",
     "nombre": "Remera Oversize",
     "descripcion": "Corte holgado y estilo urbano.",
+    "historia": "Diseñada con un gramaje superior para ofrecer una estructura contundente y un fit urbano impecable que mantiene su forma con el paso del tiempo.",
     "especificaciones": {
       "material": "100% Algodón Premium",
       "gramaje": "240 GSM"
@@ -33,6 +35,7 @@
     "id": "chomba-pique-01",
     "nombre": "Chomba Algodón Piqué",
     "descripcion": "Clásica y elegante para toda ocasión.",
+    "historia": "Un clásico rediseñado con tejido de alta densidad, garantizando transpirabilidad y una presencia sofisticada en cualquier entorno.",
     "especificaciones": {
       "material": "100% Algodón Piqué",
       "gramaje": "220 GSM"
@@ -48,6 +51,7 @@
     "id": "gorra-01",
     "nombre": "Gorra Trucker",
     "descripcion": "Ajuste perfecto y durabilidad.",
+    "historia": "Equilibrio exacto entre durabilidad técnica y confort, construida con materiales de alta resistencia para un ajuste perfecto y duradero.",
     "especificaciones": {
       "material": "Polyester y Mesh",
       "gramaje": "N/A"
