@@ -76,20 +76,26 @@
             animation: fadeIn 1.2s ease-out forwards;
             animation-delay: 1.1s;
         }
-        .editorial-section {
+        .editorial-carousel {
             width: 90%;
             max-width: 800px;
+            height: 600px;
             margin: 0 auto 4rem auto;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
+            position: relative;
+            overflow: hidden;
         }
-        .editorial-section img {
+        .editorial-carousel img {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
             opacity: 0;
-            animation: fadeIn 1.5s ease-out forwards;
-            animation-delay: 0.5s;
+            transition: opacity 1s ease-in-out;
+        }
+        .editorial-carousel img.active {
+            opacity: 1;
         }
         .btn {
             font-size: 2rem;
@@ -139,9 +145,9 @@
     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo fade-in">
     <p class="slogan">Identidad y estilo en cada prenda.</p>
 
-    <!-- Sección Editorial -->
-    <div class="editorial-section">
-        <img src="/images/page1.png" alt="Campaña Temple XV">
+    <!-- Sección Editorial Carrusel -->
+    <div class="editorial-carousel">
+        <img src="/images/page1.png" alt="Campaña Temple XV" class="active">
         <img src="/images/page2.png" alt="Campaña Temple XV">
         <img src="/images/page3.png" alt="Campaña Temple XV">
         <img src="/images/page4.png" alt="Campaña Temple XV">
@@ -183,6 +189,15 @@
                     catalog.appendChild(item);
                 });
             });
+
+        // Carrusel automático
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.editorial-carousel img');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 4000);
     </script>
 </body>
 </html>
