@@ -122,7 +122,11 @@
                     const item = document.createElement('div');
                     item.className = 'product-item';
                     item.innerHTML = `
-                        <img src="${product.imagen}" alt="${product.nombre}" style="width:100%">
+                        <img src="${product.imagen}"
+                             alt="${product.nombre}"
+                             style="width:100%; cursor:pointer; transition: opacity 0.3s;"
+                             onmouseover="this.src='${product.imagenHover}'"
+                             onmouseout="this.src='${product.imagen}'">
                         <h3>${product.nombre}</h3>
                         <p style="font-size: 0.8rem; opacity: 0.7;">${product.especificaciones.material}</p>
                     `;

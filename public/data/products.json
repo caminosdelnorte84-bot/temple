@@ -11,6 +11,7 @@
       "talles": ["S", "M", "L", "XL"],
       "colores": ["Negro", "Blanco"]
     },
-    "imagen": "/images/r.jpg"
+    "imagen": "/images/r.jpg",
+    "imagenHover": "/images/r1.jpg"
   }
 ]
