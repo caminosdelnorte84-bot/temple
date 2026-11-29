@@ -13,5 +13,50 @@
     },
     "imagen": "/images/r.jpg",
     "imagenHover": "/images/r1.jpg"
+  },
+  {
+    "id": "remera-oversize-01",
+    "nombre": "Remera Oversize",
+    "descripcion": "Corte holgado y estilo urbano.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "240 GSM"
+    },
+    "opciones": {
+      "talles": ["M", "L", "XL"],
+      "colores": ["Gris", "Negro"]
+    },
+    "imagen": "/images/placeholder.jpg",
+    "imagenHover": "/images/placeholder.jpg"
+  },
+  {
+    "id": "chomba-pique-01",
+    "nombre": "Chomba Algodón Piqué",
+    "descripcion": "Clásica y elegante para toda ocasión.",
+    "especificaciones": {
+      "material": "100% Algodón Piqué",
+      "gramaje": "220 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL"],
+      "colores": ["Azul Marino", "Blanco"]
+    },
+    "imagen": "/images/placeholder.jpg",
+    "imagenHover": "/images/placeholder.jpg"
+  },
+  {
+    "id": "gorra-01",
+    "nombre": "Gorra Trucker",
+    "descripcion": "Ajuste perfecto y durabilidad.",
+    "especificaciones": {
+      "material": "Polyester y Mesh",
+      "gramaje": "N/A"
+    },
+    "opciones": {
+      "talles": ["Único"],
+      "colores": ["Negro"]
+    },
+    "imagen": "/images/placeholder.jpg",
+    "imagenHover": "/images/placeholder.jpg"
   }
 ]
