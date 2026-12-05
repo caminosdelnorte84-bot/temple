@@ -17,11 +17,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
             min-height: 100vh;
-            background-color: #000;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
             color: #fff;
             padding: 2rem 0;
+            position: relative;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -41,16 +41,6 @@
             margin-left: auto;
             margin-right: auto;
         }
-        /* Ocultar iconos de imagen rota */
-        img {
-            object-fit: contain;
-        }
-        img[src=""] {
-            display: none;
-        }
-        h1 {
-            display: none; /* Ocultamos el texto ya que usamos el logo */
-        }
         .slogan {
             font-size: 0.9rem;
             font-style: italic;
@@ -60,25 +50,9 @@
             animation: fadeIn 1.2s ease-out forwards;
             animation-delay: 0.5s;
         }
-        p {
-            font-size: 1.2rem;
-            opacity: 0;
-            text-transform: uppercase;
-            letter-spacing: 0.1rem;
-            animation: fadeIn 1.2s ease-out forwards;
-            animation-delay: 0.8s;
-        }
-        .social-links {
-            margin-top: 2rem;
-            display: flex;
-            gap: 1.5rem;
-            opacity: 0;
-            animation: fadeIn 1.2s ease-out forwards;
-            animation-delay: 1.1s;
-        }
         .editorial-carousel {
             width: 100%;
-            height: 80vh; /* Ocupa gran parte de la altura de la pantalla */
+            height: 80vh;
             margin: 0 auto 4rem auto;
             position: relative;
             overflow: hidden;
@@ -96,22 +70,9 @@
         .editorial-carousel img.active {
             opacity: 1;
         }
-        .btn {
-            font-size: 2rem;
-            color: #fff;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-        .btn:hover {
-            opacity: 0.7;
-        }
-        .coming-soon {
-            font-size: 0.8rem;
-            letter-spacing: 0.2rem;
-        }
         #catalog {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 2rem;
             width: 90%;
             max-width: 1000px;
@@ -119,12 +80,16 @@
         }
         .product-item {
             text-align: center;
-            background: #0a0a0a; /* Sutil diferenciación */
-            padding: 2rem;
-            transition: transform 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
         }
         .product-item:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.06);
         }
         .product-item h3 {
             font-size: 1.3rem;
@@ -139,21 +104,23 @@
             font-weight: 500;
         }
         .add-to-cart {
-            background: none;
-            border: 1px solid #fff;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
             color: #fff;
-            padding: 0.8rem 1.5rem;
+            padding: 1rem 2rem;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.1rem;
+            letter-spacing: 0.2rem;
+            font-size: 0.8rem;
             font-family: inherit;
-            margin-top: 1rem;
+            margin-top: 1.5rem;
             transition: all 0.3s ease;
             width: 100%;
         }
         .add-to-cart:hover {
             background: #fff;
             color: #000;
+            border-color: #fff;
         }
         /* Carrito UI */
         #cart-icon {
@@ -203,11 +170,6 @@
             padding-bottom: 1rem;
             border-bottom: 1px solid #222;
         }
-        .close-cart {
-            cursor: pointer;
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-        }
     </style>
 </head>
 <body>
@@ -217,7 +179,7 @@
     </div>
 
     <div id="cart-overlay">
-        <div class="close-cart" onclick="toggleCart()">&times;</div>
+        <div style="cursor:pointer; font-size:1.5rem; margin-bottom:2rem;" onclick="toggleCart()">&times;</div>
         <h2>Tu Carrito</h2>
         <div id="cart-items" style="flex-grow: 1; overflow-y: auto;"></div>
         <div id="cart-total" style="margin-top: 1rem; font-size: 1.2rem; border-top: 1px solid #333; padding-top: 1rem;">
@@ -229,7 +191,6 @@
     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo fade-in">
     <p class="slogan">Identidad y estilo en cada prenda.</p>
 
-    <!-- Sección Editorial Carrusel -->
     <div class="editorial-carousel">
         <img src="/images/page1.png" alt="Campaña Temple XV" class="active">
         <img src="/images/page2.png" alt="Campaña Temple XV">
@@ -239,34 +200,21 @@
 
     <div id="catalog"></div>
 
-    <!-- Sección de Contacto -->
     <section id="contacto" style="width: 90%; max-width: 600px; margin: 4rem auto; text-align: center;">
         <h2 style="font-size: 1.5rem; font-weight: 300; margin-bottom: 2rem; color: #fff;">Contacto y Revendedores</h2>
         <form style="display: flex; flex-direction: column; gap: 1rem;">
             <input type="text" placeholder="Nombre" style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;">
             <input type="email" placeholder="Email" style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;">
-            <select style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;">
-               <option>Seleccionar motivo...</option>
-               <option>Contacto General</option>
-               <option>Consulta Mayorista / Revendedor</option>
-            </select>
-            <textarea placeholder="Mensaje" rows="5" style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;"></textarea>
-            <button type="submit" style="background:none; border:1px solid #fff; color:#fff; padding:1rem; cursor:pointer; text-transform:uppercase; letter-spacing:0.1rem; font-family: inherit;">Enviar</button>
+            <button type="submit" style="background:none; border:1px solid #fff; color:#fff; padding:1rem; cursor:pointer; text-transform:uppercase; font-family: inherit;">Enviar</button>
         </form>
     </section>
 
-    <div class="social-links">
-        <a href="#" class="btn"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="btn"><i class="fab fa-whatsapp"></i></a>
-    </div>
-    <footer class="footer">
-        <div style="margin-bottom: 1rem;">
-            <a href="#" style="color: #fff; text-decoration: none; margin: 0 10px; font-size: 0.7rem; opacity: 0.7;">Políticas de Cambio</a>
-            <span style="opacity: 0.3;">|</span>
-            <a href="#" style="color: #fff; text-decoration: none; margin: 0 10px; font-size: 0.7rem; opacity: 0.7;">Políticas de Envío</a>
-        </div>
-        &copy; 2026 Temple XV
+    <footer style="margin-top: 4rem; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <a href="#" style="color:#fff; margin:0 10px; font-size: 0.7rem; opacity: 0.5;">Políticas de Cambio</a>
+        <a href="#" style="color:#fff; margin:0 10px; font-size: 0.7rem; opacity: 0.5;">Políticas de Envío</a>
+        <p style="margin-top: 1rem; opacity: 0.3;">&copy; 2026 Temple XV</p>
     </footer>
+
     <script>
         fetch('/data/products.json')
             .then(response => response.json())
@@ -276,31 +224,18 @@
                     const item = document.createElement('div');
                     item.className = 'product-item';
                     item.innerHTML = `
-                        <img src="${product.imagen}"
-                             alt="${product.nombre}"
-                             style="width:100%; cursor:pointer; transition: opacity 0.5s ease-in-out; will-change: opacity;"
+                        <img src="${product.imagen}" alt="${product.nombre}" style="width:100%; cursor:pointer;"
                              onmouseover="this.src='${product.imagenHover}'"
                              onmouseout="this.src='${product.imagen}'">
                         <h3>${product.nombre}</h3>
                         <p class="product-price">$${product.precio.toLocaleString()}</p>
-                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 0.5rem;">${product.especificaciones.material}</p>
-                        ${product.historia ? `<p style="font-size: 0.75rem; opacity: 0.5; font-style: italic; margin-bottom: 1rem;">${product.historia}</p>` : ''}
-
-                        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem;">
-                            <select id="talle-${product.id}" style="background: #222; color: #fff; border: 1px solid #444; padding: 0.3rem;">
-                                ${product.opciones.talles.map(talle => `<option value="${talle}">${talle}</option>`).join('')}
-                            </select>
-                            <select id="color-${product.id}" style="background: #222; color: #fff; border: 1px solid #444; padding: 0.3rem;">
-                                ${product.opciones.colores.map(color => `<option value="${color}">${color}</option>`).join('')}
-                            </select>
-                        </div>
+                        <p style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 1rem;">${product.especificaciones.material}</p>
                         <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar</button>
                     `;
                     catalog.appendChild(item);
                 });
             });
 
-        // Lógica del Carrito
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
         function updateCartUI() {
@@ -309,7 +244,6 @@
             const cartTotal = document.getElementById('cart-total');
             cartItems.innerHTML = '';
             let total = 0;
-
             cart.forEach((item, index) => {
                 total += item.precio;
                 cartItems.innerHTML += `
@@ -341,7 +275,6 @@
 
         async function checkout() {
             if (cart.length === 0) return alert('El carrito está vacío');
-
             const response = await fetch('/checkout', {
                 method: 'POST',
                 body: JSON.stringify(cart)
@@ -350,7 +283,6 @@
             window.location.href = data.url;
         }
 
-        // Carrusel automático (Restaurado)
         let currentSlide = 0;
         const slides = document.querySelectorAll('.editorial-carousel img');
         if (slides.length > 0) {
