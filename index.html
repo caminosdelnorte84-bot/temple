@@ -23,61 +23,14 @@
             padding: 2rem 0;
             position: relative;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            opacity: 0;
-            animation: fadeIn 1.2s ease-out forwards;
-        }
-        .logo {
-            max-width: 250px;
-            width: 90%;
-            height: auto;
-            margin-bottom: 2rem;
-            animation-delay: 0.2s;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .slogan {
-            font-size: 0.9rem;
-            font-style: italic;
-            opacity: 0;
-            margin-bottom: 2rem;
-            letter-spacing: 0.15rem;
-            animation: fadeIn 1.2s ease-out forwards;
-            animation-delay: 0.5s;
-        }
-        .editorial-carousel {
-            width: 100%;
-            height: 80vh;
-            margin: 0 auto 4rem auto;
-            position: relative;
-            overflow: hidden;
-        }
-        .editorial-carousel img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-        .editorial-carousel img.active {
-            opacity: 1;
-        }
-        #catalog {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-            width: 90%;
-            max-width: 1000px;
-            margin: 2rem auto;
-        }
+        .logo { max-width: 250px; width: 90%; height: auto; margin-bottom: 2rem; }
+        .slogan { font-size: 0.9rem; font-style: italic; opacity: 0.8; margin-bottom: 2rem; letter-spacing: 0.05em; }
+
+        .editorial-carousel { width: 100%; height: 80vh; margin: 0 auto 4rem auto; position: relative; overflow: hidden; }
+        .editorial-carousel img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+        .editorial-carousel img.active { opacity: 1; }
+
+        #catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; width: 90%; max-width: 1000px; margin: 2rem auto; }
         .product-item {
             text-align: center;
             background: rgba(255, 255, 255, 0.03);
@@ -86,213 +39,89 @@
             padding: 2.5rem;
             transition: all 0.4s ease;
         }
-        .product-item:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .product-item h3 {
-            font-size: 1.3rem;
-            margin-top: 1.5rem;
-            font-weight: 400;
-            letter-spacing: 0.05rem;
-        }
-        .product-price {
-            font-size: 1.2rem;
-            margin: 0.5rem 0;
-            color: #fff;
-            font-weight: 500;
-        }
-        .add-to-cart {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            color: #fff;
-            padding: 1rem 2rem;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 0.2rem;
-            font-size: 0.8rem;
-            font-family: inherit;
-            margin-top: 1.5rem;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-        .add-to-cart:hover {
-            background: #fff;
-            color: #000;
-            border-color: #fff;
-        }
-        /* Carrito UI */
-        #cart-icon {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            cursor: pointer;
-            background: #000;
-            padding: 10px;
-            border-radius: 50%;
-            border: 1px solid #333;
-        }
-        #cart-count {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: #fff;
-            color: #000;
-            font-size: 0.7rem;
-            padding: 2px 6px;
-            border-radius: 50%;
-            font-weight: bold;
-        }
-        #cart-overlay {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 350px;
-            height: 100%;
-            background: #000;
-            border-left: 1px solid #333;
-            z-index: 1001;
-            padding: 2rem;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        #cart-overlay.open {
-            right: 0;
-        }
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #222;
-        }
+        .product-item:hover { transform: translateY(-10px); border-color: rgba(255, 255, 255, 0.3); }
+        .product-image-container { position: relative; overflow: hidden; width: 100%; cursor: zoom-in; margin-bottom: 1rem; }
+        .product-image-container img { width: 100%; transition: transform 0.5s ease; }
+        .product-image-container:hover img { transform: scale(1.1); }
+
+        .product-price { font-size: 1.2rem; margin: 0.5rem 0; font-weight: 500; }
+        .selector-group { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; flex-wrap: wrap; }
+        .selector-btn { background: #111; color: #fff; border: 1px solid #333; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.7rem; }
+        .add-to-cart { background: transparent; border: 1px solid #fff; color: #fff; padding: 1rem; margin-top: 1.5rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+
+        #cart-icon { position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; }
+        #cart-overlay { position: fixed; top: 0; right: -100%; width: 350px; height: 100%; background: #000; z-index: 1001; padding: 2rem; transition: right 0.3s; }
+        #cart-overlay.open { right: 0; }
     </style>
 </head>
 <body>
-    <div id="cart-icon" onclick="toggleCart()">
-        <i class="fas fa-shopping-cart"></i>
-        <span id="cart-count">0</span>
-    </div>
-
+    <div id="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></div>
     <div id="cart-overlay">
-        <div style="cursor:pointer; font-size:1.5rem; margin-bottom:2rem;" onclick="toggleCart()">&times;</div>
+        <div style="cursor:pointer; font-size:1.5rem;" onclick="toggleCart()">&times;</div>
         <h2>Tu Carrito</h2>
-        <div id="cart-items" style="flex-grow: 1; overflow-y: auto;"></div>
-        <div id="cart-total" style="margin-top: 1rem; font-size: 1.2rem; border-top: 1px solid #333; padding-top: 1rem;">
-            Total: $0
-        </div>
-        <button onclick="checkout()" style="background:#fff; color:#000; border:none; padding:1rem; margin-top:1rem; cursor:pointer; text-transform:uppercase; font-weight:bold; width:100%;">Finalizar Compra</button>
+        <div id="cart-items"></div>
+        <div id="cart-total">Total: $0</div>
+        <button onclick="checkout()">Finalizar Compra</button>
     </div>
 
-    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo fade-in">
+    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo">
     <p class="slogan">Identidad y estilo en cada prenda.</p>
 
     <div class="editorial-carousel">
-        <img src="/images/page1.png" alt="Campaña Temple XV" class="active">
-        <img src="/images/page2.png" alt="Campaña Temple XV">
-        <img src="/images/page3.png" alt="Campaña Temple XV">
-        <img src="/images/page4.png" alt="Campaña Temple XV">
+        <img src="/images/page1.png" class="active">
+        <img src="/images/page2.png">
+        <img src="/images/page3.png">
+        <img src="/images/page4.png">
     </div>
 
     <div id="catalog"></div>
 
-    <section id="contacto" style="width: 90%; max-width: 600px; margin: 4rem auto; text-align: center;">
-        <h2 style="font-size: 1.5rem; font-weight: 300; margin-bottom: 2rem; color: #fff;">Contacto y Revendedores</h2>
-        <form style="display: flex; flex-direction: column; gap: 1rem;">
-            <input type="text" placeholder="Nombre" style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;">
-            <input type="email" placeholder="Email" style="background:#111; color:#fff; border:1px solid #333; padding:1rem; font-family: inherit;">
-            <button type="submit" style="background:none; border:1px solid #fff; color:#fff; padding:1rem; cursor:pointer; text-transform:uppercase; font-family: inherit;">Enviar</button>
-        </form>
-    </section>
-
-    <footer style="margin-top: 4rem; padding: 2rem; text-align: center; border-top: 1px solid #333;">
-        <a href="#" style="color:#fff; margin:0 10px; font-size: 0.7rem; opacity: 0.5;">Políticas de Cambio</a>
-        <a href="#" style="color:#fff; margin:0 10px; font-size: 0.7rem; opacity: 0.5;">Políticas de Envío</a>
-        <p style="margin-top: 1rem; opacity: 0.3;">&copy; 2026 Temple XV</p>
-    </footer>
-
     <script>
         fetch('/data/products.json')
-            .then(response => response.json())
+            .then(res => res.json())
             .then(products => {
                 const catalog = document.getElementById('catalog');
                 products.forEach(product => {
                     const item = document.createElement('div');
                     item.className = 'product-item';
                     item.innerHTML = `
-                        <img src="${product.imagen}" alt="${product.nombre}" style="width:100%; cursor:pointer;"
-                             onmouseover="this.src='${product.imagenHover}'"
-                             onmouseout="this.src='${product.imagen}'">
+                        <div class="product-image-container"><img src="${product.imagen}"></div>
                         <h3>${product.nombre}</h3>
                         <p class="product-price">$${product.precio.toLocaleString()}</p>
-                        <p style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 1rem;">${product.especificaciones.material}</p>
-                        <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar</button>
+                        <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar al Carrito</button>
                     `;
                     catalog.appendChild(item);
                 });
             });
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
         function updateCartUI() {
             const cartItems = document.getElementById('cart-items');
-            const cartCount = document.getElementById('cart-count');
-            const cartTotal = document.getElementById('cart-total');
             cartItems.innerHTML = '';
             let total = 0;
-            cart.forEach((item, index) => {
+            cart.forEach((item, i) => {
                 total += item.precio;
-                cartItems.innerHTML += `
-                    <div class="cart-item">
-                        <span>${item.nombre}</span>
-                        <span>$${item.precio.toLocaleString()}</span>
-                        <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer;">&times;</button>
-                    </div>
-                `;
+                cartItems.innerHTML += `<div>${item.nombre} - $${item.precio} <button onclick="removeFromCart(${i})">x</button></div>`;
             });
-            cartCount.innerText = cart.length;
-            cartTotal.innerText = `Total: $${total.toLocaleString()}`;
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-total').innerText = 'Total: $' + total;
             localStorage.setItem('cart', JSON.stringify(cart));
         }
-
-        function addToCart(id, nombre, precio) {
-            cart.push({id, nombre, precio});
-            updateCartUI();
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-
-        function toggleCart() {
-            document.getElementById('cart-overlay').classList.toggle('open');
-        }
-
+        function addToCart(id, nombre, precio) { cart.push({id, nombre, precio}); updateCartUI(); }
+        function removeFromCart(i) { cart.splice(i, 1); updateCartUI(); }
+        function toggleCart() { document.getElementById('cart-overlay').classList.toggle('open'); }
         async function checkout() {
-            if (cart.length === 0) return alert('El carrito está vacío');
-            const response = await fetch('/checkout', {
-                method: 'POST',
-                body: JSON.stringify(cart)
-            });
-            const data = await response.json();
+            const res = await fetch('/checkout', { method: 'POST', body: JSON.stringify(cart) });
+            const data = await res.json();
             window.location.href = data.url;
         }
-
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.editorial-carousel img');
-        if (slides.length > 0) {
-            setInterval(() => {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
-            }, 4000);
-        }
-
+        setInterval(() => {
+            const slides = document.querySelectorAll('.editorial-carousel img');
+            let active = document.querySelector('.editorial-carousel img.active');
+            active.classList.remove('active');
+            let next = active.nextElementSibling || slides[0];
+            next.classList.add('active');
+        }, 4000);
         updateCartUI();
     </script>
 </body>
