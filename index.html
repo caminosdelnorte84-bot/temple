@@ -350,6 +350,17 @@
             window.location.href = data.url;
         }
 
+        // Carrusel automático (Restaurado)
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.editorial-carousel img');
+        if (slides.length > 0) {
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 4000);
+        }
+
         updateCartUI();
     </script>
 </body>
