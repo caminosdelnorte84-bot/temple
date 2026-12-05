@@ -2,6 +2,7 @@
   {
     "id": "remera-essential-01",
     "nombre": "Remera Essential",
+    "precio": 28000,
     "descripcion": "Diseño atemporal con corte anatómico.",
     "historia": "Confeccionada con algodón orgánico de fibra larga, seleccionada por su suavidad superior y durabilidad excepcional.",
     "especificaciones": {
@@ -18,6 +19,7 @@
   {
     "id": "remera-oversize-01",
     "nombre": "Remera Oversize",
+    "precio": 30000,
     "descripcion": "Corte holgado y estilo urbano.",
     "historia": "Diseñada con un gramaje superior para ofrecer una estructura contundente y un fit urbano impecable que mantiene su forma con el paso del tiempo.",
     "especificaciones": {
@@ -34,6 +36,7 @@
   {
     "id": "chomba-pique-01",
     "nombre": "Chomba Algodón Piqué",
+    "precio": 35000,
     "descripcion": "Clásica y elegante para toda ocasión.",
     "historia": "Un clásico rediseñado con tejido de alta densidad, garantizando transpirabilidad y una presencia sofisticada en cualquier entorno.",
     "especificaciones": {
@@ -50,6 +53,7 @@
   {
     "id": "gorra-01",
     "nombre": "Gorra Trucker",
+    "precio": 15000,
     "descripcion": "Ajuste perfecto y durabilidad.",
     "historia": "Equilibrio exacto entre durabilidad técnica y confort, construida con materiales de alta resistencia para un ajuste perfecto y duradero.",
     "especificaciones": {
