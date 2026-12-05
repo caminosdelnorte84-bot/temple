@@ -11,10 +11,14 @@
     },
     "opciones": {
       "talles": ["S", "M", "L", "XL"],
-      "colores": ["Negro", "Blanco"]
+      "colores": [
+        {"nombre": "Blanca", "imagen": "/images/essential-white.jpg"},
+        {"nombre": "Gris", "imagen": "/images/essential-gray.jpg"},
+        {"nombre": "Azul", "imagen": "/images/essential-blue.jpg"},
+        {"nombre": "Negra", "imagen": "/images/essential-black.jpg"}
+      ]
     },
-    "imagen": "/images/r.jpg",
-    "imagenHover": "/images/r1.jpg"
+    "imagen": "/images/essential-white.jpg"
   },
   {
     "id": "remera-oversize-01",
@@ -28,10 +32,14 @@
     },
     "opciones": {
       "talles": ["M", "L", "XL"],
-      "colores": ["Gris", "Negro"]
+      "colores": [
+        {"nombre": "Blanca", "imagen": "/images/over1.jpg"},
+        {"nombre": "Gris", "imagen": "/images/over2.jpg"},
+        {"nombre": "Azul", "imagen": "/images/over1.jpg"},
+        {"nombre": "Roja", "imagen": "/images/over2.jpg"}
+      ]
     },
-    "imagen": "/images/over1.jpg",
-    "imagenHover": "/images/over2.jpg"
+    "imagen": "/images/over1.jpg"
   },
   {
     "id": "chomba-pique-01",
@@ -45,10 +53,14 @@
     },
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL"],
-      "colores": ["Azul Marino", "Blanco"]
+      "colores": [
+        {"nombre": "Blanca", "imagen": "/images/chomba-blanca.png"},
+        {"nombre": "Gris", "imagen": "/images/chomba-gris.png"},
+        {"nombre": "Azul", "imagen": "/images/chomba-azul.png"},
+        {"nombre": "Roja", "imagen": "/images/chomba-roja.png"}
+      ]
     },
-    "imagen": "/images/chomba1.jpg",
-    "imagenHover": "/images/chomba2.webp"
+    "imagen": "/images/chomba-blanca.png"
   },
   {
     "id": "gorra-01",
@@ -62,9 +74,8 @@
     },
     "opciones": {
       "talles": ["Único"],
-      "colores": ["Negro"]
+      "colores": [{"nombre": "Negro", "imagen": "/images/gorra1.jpg"}]
     },
-    "imagen": "/images/gorra1.jpg",
-    "imagenHover": "/images/gorra1.jpg"
+    "imagen": "/images/gorra1.jpg"
   }
 ]

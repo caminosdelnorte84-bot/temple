@@ -6,23 +6,8 @@
     <title>Temple XV | Indumentaria</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @font-face {
-            font-family: 'Anticva';
-            src: url('/fonts/Anticva-Regular.otf') format('opentype');
-        }
-        body {
-            font-family: 'Anticva', sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
-            color: #fff;
-            padding: 2rem 0;
-            position: relative;
-        }
+        @font-face { font-family: 'Anticva'; src: url('/fonts/Anticva-Regular.otf') format('opentype'); }
+        body { font-family: 'Anticva', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); color: #fff; padding: 2rem 0; position: relative; }
         .logo { max-width: 250px; width: 90%; height: auto; margin-bottom: 2rem; }
         .slogan { font-size: 0.9rem; font-style: italic; opacity: 0.8; margin-bottom: 2rem; letter-spacing: 0.05em; }
 
@@ -30,24 +15,17 @@
         .editorial-carousel img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
         .editorial-carousel img.active { opacity: 1; }
 
-        #catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; width: 90%; max-width: 1000px; margin: 2rem auto; }
-        .product-item {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 2.5rem;
-            transition: all 0.4s ease;
-        }
-        .product-item:hover { transform: translateY(-10px); border-color: rgba(255, 255, 255, 0.3); }
-        .product-image-container { position: relative; overflow: hidden; width: 100%; cursor: zoom-in; margin-bottom: 1rem; }
-        .product-image-container img { width: 100%; transition: transform 0.5s ease; }
-        .product-image-container:hover img { transform: scale(1.1); }
+        #catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4rem; width: 90%; max-width: 1200px; margin: 4rem auto; }
+        .product-item { text-align: center; background: transparent; padding: 0; }
+        .product-image-container { position: relative; overflow: hidden; width: 100%; margin-bottom: 2rem; }
+        .product-image-container img { width: 100%; transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1); }
+        .product-item:hover .product-image-container img { transform: scale(1.05); }
 
         .product-price { font-size: 1.2rem; margin: 0.5rem 0; font-weight: 500; }
         .selector-group { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; flex-wrap: wrap; }
         .selector-btn { background: #111; color: #fff; border: 1px solid #333; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.7rem; }
-        .add-to-cart { background: transparent; border: 1px solid #fff; color: #fff; padding: 1rem; margin-top: 1.5rem; cursor: pointer; width: 100%; text-transform: uppercase; }
+        .selector-btn.active { background: #fff; color: #000; }
+        .add-to-cart { background: transparent; border: 1px solid #fff; color: #fff; padding: 1rem 2rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2rem; font-size: 0.7rem; font-family: inherit; margin-top: 1.5rem; }
 
         #cart-icon { position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; }
         #cart-overlay { position: fixed; top: 0; right: -100%; width: 350px; height: 100%; background: #000; z-index: 1001; padding: 2rem; transition: right 0.3s; }
@@ -65,9 +43,9 @@
     </div>
 
     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo">
+    <p style="font-size: 0.7rem; letter-spacing: 0.3em; opacity: 0.6; margin-bottom: 0.5rem; color: #fff;">TEMPORADA 2027</p>
     <p class="slogan">Identidad y estilo en cada prenda.</p>
 
-    <!-- Menú de Categorías -->
     <nav style="margin-bottom: 3rem; display: flex; gap: 2rem;">
         <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; opacity: 0.7;">HOMBRE</a>
         <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; opacity: 0.7;">MUJER</a>
@@ -92,17 +70,17 @@
                     const item = document.createElement('div');
                     item.className = 'product-item';
                     item.innerHTML = `
-                        <div class="product-image-container"><img src="${product.imagen}"></div>
+                        <div class="product-image-container">
+                            <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}">
+                        </div>
                         <h3>${product.nombre}</h3>
                         <p class="product-price">$${product.precio.toLocaleString()}</p>
-
                         <div class="selector-group">
                             ${product.opciones.talles.map(talle => `<button class="selector-btn" onclick="selectOption(this)">${talle}</button>`).join('')}
                         </div>
                         <div class="selector-group" style="margin-bottom: 1rem;">
-                            ${product.opciones.colores.map(color => `<button class="selector-btn" onclick="selectOption(this)">${color}</button>`).join('')}
+                            ${product.opciones.colores.map(color => `<button class="selector-btn" onclick="selectOption(this); changeImage('img-${product.id}', '${color.imagen}')">${color.nombre}</button>`).join('')}
                         </div>
-
                         <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar al Carrito</button>
                     `;
                     catalog.appendChild(item);
@@ -110,10 +88,10 @@
             });
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        function selectOption(btn) {
-            btn.parentElement.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
+        function selectOption(btn) { btn.parentElement.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+        function changeImage(imgId, newSrc) { document.getElementById(imgId).src = newSrc; }
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
             cartItems.innerHTML = '';
             let total = 0;
             cart.forEach((item, i) => {
@@ -127,11 +105,6 @@
         function addToCart(id, nombre, precio) { cart.push({id, nombre, precio}); updateCartUI(); }
         function removeFromCart(i) { cart.splice(i, 1); updateCartUI(); }
         function toggleCart() { document.getElementById('cart-overlay').classList.toggle('open'); }
-        function selectOption(btn) {
-            btn.parentElement.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-
         async function checkout() {
             const res = await fetch('/checkout', { method: 'POST', body: JSON.stringify(cart) });
             const data = await res.json();
