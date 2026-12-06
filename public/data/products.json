@@ -1,6 +1,7 @@
 [
   {
     "id": "remera-essential-01",
+    "categoria": "essential",
     "nombre": "Remera Essential",
     "precio": 28000,
     "descripcion": "Diseño atemporal con corte anatómico.",
@@ -10,7 +11,7 @@
       "gramaje": "180 GSM"
     },
     "opciones": {
-      "talles": ["S", "M", "L", "XL"],
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
         {"nombre": "Blanca", "imagen": "/images/essential-white.jpg"},
         {"nombre": "Gris", "imagen": "/images/essential-gray.jpg"},
@@ -22,6 +23,7 @@
   },
   {
     "id": "remera-oversize-01",
+    "categoria": "oversize",
     "nombre": "Remera Oversize",
     "precio": 30000,
     "descripcion": "Corte holgado y estilo urbano.",
@@ -31,7 +33,7 @@
       "gramaje": "240 GSM"
     },
     "opciones": {
-      "talles": ["M", "L", "XL"],
+      "talles": ["M", "L", "XL", "XXL"],
       "colores": [
         {"nombre": "Blanca", "imagen": "/images/over1.jpg"},
         {"nombre": "Gris", "imagen": "/images/over2.jpg"},
@@ -43,7 +45,8 @@
   },
   {
     "id": "chomba-pique-01",
-    "nombre": "Chomba Algodón Piqué",
+    "categoria": "chomba",
+    "nombre": "Chomba Piqué",
     "precio": 35000,
     "descripcion": "Clásica y elegante para toda ocasión.",
     "historia": "Un clásico rediseñado con tejido de alta densidad, garantizando transpirabilidad y una presencia sofisticada en cualquier entorno.",
@@ -52,30 +55,56 @@
       "gramaje": "220 GSM"
     },
     "opciones": {
-      "talles": ["S", "M", "L", "XL", "XXL"],
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
         {"nombre": "Blanca", "imagen": "/images/chomba-blanca.png"},
         {"nombre": "Gris", "imagen": "/images/chomba-gris.png"},
         {"nombre": "Azul", "imagen": "/images/chomba-azul.png"},
-        {"nombre": "Roja", "imagen": "/images/chomba-roja.png"}
+        {"nombre": "Roja", "imagen": "/images/chomba-roja.png"},
+        {"nombre": "Negra", "imagen": "/images/chomba-negra.png"}
       ]
     },
     "imagen": "/images/chomba-blanca.png"
   },
   {
-    "id": "gorra-01",
-    "nombre": "Gorra Trucker",
-    "precio": 15000,
-    "descripcion": "Ajuste perfecto y durabilidad.",
-    "historia": "Equilibrio exacto entre durabilidad técnica y confort, construida con materiales de alta resistencia para un ajuste perfecto y duradero.",
+    "id": "remera-stoic-01",
+    "categoria": "stoic",
+    "nombre": "Remera Stoic Balance",
+    "precio": 32000,
+    "descripcion": "Diseño exclusivo de la colección Estoica.",
+    "historia": "Inspirada en el equilibrio mental y físico, una pieza con diseño audaz para quienes buscan la calma en el caos.",
     "especificaciones": {
-      "material": "Polyester y Mesh",
-      "gramaje": "N/A"
+      "material": "100% Algodón Premium",
+      "gramaje": "240 GSM"
     },
     "opciones": {
-      "talles": ["Único"],
-      "colores": [{"nombre": "Negro", "imagen": "/images/gorra1.jpg"}]
+      "talles": ["M", "L", "XL", "XXL"],
+      "colores": [
+        {"nombre": "Frente", "imagen": "/images/stoic-balance-front.jpg"},
+        {"nombre": "Atrás", "imagen": "/images/stoic-balance-tras.jpg"}
+      ]
     },
-    "imagen": "/images/gorra1.jpg"
+    "imagen": "/images/stoic-balance-front.jpg"
+  },
+  {
+    "id": "remera-aegis-1773",
+    "categoria": "essential",
+    "nombre": "Remera Aegis 1773",
+    "precio": 32000,
+    "descripcion": "Diseño técnico de la serie Aegis 1773.",
+    "historia": "Inspirada en la estética técnica, fusionando funcionalidad y estilo minimalista.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "240 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
+      "colores": [
+        {"nombre": "Negro", "imagen": "/images/aegis-negra.jpg"},
+        {"nombre": "Blanco", "imagen": "/images/aegis-blanca.jpg"},
+        {"nombre": "Verde", "imagen": "/images/aegis-verde.jpg"}
+      ]
+    },
+    "imagen": "/images/aegis-negra.jpg"
   }
 ]

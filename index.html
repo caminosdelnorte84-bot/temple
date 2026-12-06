@@ -7,18 +7,33 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @font-face { font-family: 'Anticva'; src: url('/fonts/Anticva-Regular.otf') format('opentype'); }
-        body { font-family: 'Anticva', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); color: #fff; padding: 2rem 0; position: relative; }
-        .logo { max-width: 250px; width: 90%; height: auto; margin-bottom: 2rem; }
-        .slogan { font-size: 0.9rem; font-style: italic; opacity: 0.8; margin-bottom: 2rem; letter-spacing: 0.05em; }
+        body { font-family: 'Anticva', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); color: #fff; padding-top: 0; position: relative; }
 
-        .editorial-carousel { width: 100%; height: 80vh; margin: 0 auto 4rem auto; position: relative; overflow: hidden; }
-        .editorial-carousel img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
-        .editorial-carousel img.active { opacity: 1; }
+        /* Banner de Envío eliminado */
+
+        .editorial-carousel { width: 100%; height: 100vh; margin: 0 auto; position: relative; overflow: hidden; background-color: #000; }
+        .editorial-carousel-inner { display: flex; width: 600%; height: 100%; transition: transform 0.8s ease-in-out; }
+        .editorial-slide { width: 16.666%; height: 100%; background-size: cover; background-position: center; position: relative; display: flex; justify-content: center; align-items: center; }
+        .slide-overlay { background: rgba(0, 0, 0, 0.4); padding: 1.5rem; text-align: center; width: 80%; }
+        .slide-overlay h2 { margin: 0 0 1rem 0; font-size: 1.5rem; letter-spacing: 0.15rem; }
+
+        @media (max-width: 600px) {
+            .slide-overlay { padding: 1rem; width: 90%; }
+            .slide-overlay h2 { font-size: 1.2rem; }
+        }
+
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 1rem; cursor: pointer; z-index: 10; }
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+        .carousel-indicators { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+        .indicator { width: 10px; height: 10px; border-radius: 50%; background: white; cursor: pointer; opacity: 0.5; }
+        .indicator.active { opacity: 1; }
+        .slide-cta { background: #fff; color: #000; padding: 0.8rem 1.5rem; border: none; cursor: pointer; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1rem; }
 
         #catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4rem; width: 90%; max-width: 1200px; margin: 4rem auto; }
         .product-item { text-align: center; background: transparent; padding: 0; }
-        .product-image-container { position: relative; overflow: hidden; width: 100%; margin-bottom: 2rem; }
-        .product-image-container img { width: 100%; transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1); }
+        .product-image-container { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3 / 4; margin-bottom: 1.5rem; }
+        .product-image-container img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1); }
         .product-item:hover .product-image-container img { transform: scale(1.05); }
 
         .product-price { font-size: 1.2rem; margin: 0.5rem 0; font-weight: 500; }
@@ -42,21 +57,54 @@
         <button onclick="checkout()">Finalizar Compra</button>
     </div>
 
-    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" class="logo">
-    <p style="font-size: 0.7rem; letter-spacing: 0.3em; opacity: 0.6; margin-bottom: 0.5rem; color: #fff;">TEMPORADA 2027</p>
-    <p class="slogan">Identidad y estilo en cada prenda.</p>
-
-    <nav style="margin-bottom: 3rem; display: flex; gap: 2rem;">
-        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; opacity: 0.7;">HOMBRE</a>
-        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; opacity: 0.7;">MUJER</a>
-        <a href="#" style="color: #fff; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; opacity: 0.7;">NIÑOS</a>
-    </nav>
-
     <div class="editorial-carousel">
-        <img src="/images/page1.png" class="active">
-        <img src="/images/page2.png">
-        <img src="/images/page3.png">
-        <img src="/images/page4.png">
+        <div class="editorial-carousel-inner" id="slider" style="width: 600%;">
+            <div class="editorial-slide" style="background-image: url('/images/page1.png');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>TEMPORADA 2027</h2>
+                    <button class="slide-cta" onclick="filterCatalog('essential')">Ver Colección</button>
+                </div>
+            </div>
+            <div class="editorial-slide" style="background-image: url('/images/page2.png');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>URBAN ESSENTIALS</h2>
+                    <button class="slide-cta" onclick="filterCatalog('oversize')">Ver Oversize</button>
+                </div>
+            </div>
+            <div class="editorial-slide" style="background-image: url('/images/page3.png');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>CLASSIC STYLE</h2>
+                    <button class="slide-cta" onclick="filterCatalog('chomba')">Ver Chombas</button>
+                </div>
+            </div>
+            <div class="editorial-slide" style="background-image: url('/images/juntos.jpg');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>COMUNIDAD</h2>
+                    <button class="slide-cta" onclick="filterCatalog('essential')">Conocenos</button>
+                </div>
+            </div>
+            <div class="editorial-slide" style="background-image: url('/images/page4.png');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>TECHNICAL GEAR</h2>
+                    <button class="slide-cta" onclick="filterCatalog('accesorios')">Ver Accesorios</button>
+                </div>
+            </div>
+            <div class="editorial-slide" style="background-image: url('/images/11.jpg');">
+                <div class="slide-overlay">
+                    <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
+                    <h2>STOIC COLLECTION</h2>
+                    <button class="slide-cta" onclick="filterCatalog('stoic')">Ver Stoic</button>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+        <div class="carousel-indicators" id="indicators"></div>
     </div>
 
     <div id="catalog"></div>
@@ -71,7 +119,7 @@
                     item.className = 'product-item';
                     item.innerHTML = `
                         <div class="product-image-container">
-                            <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}">
+                            <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}" loading="lazy">
                         </div>
                         <h3>${product.nombre}</h3>
                         <p class="product-price">$${product.precio.toLocaleString()}</p>
@@ -86,6 +134,69 @@
                     catalog.appendChild(item);
                 });
             });
+
+        function filterCatalog(categoria) {
+            const catalog = document.getElementById('catalog');
+            catalog.innerHTML = '';
+
+            fetch('/data/products.json')
+                .then(res => res.json())
+                .then(products => {
+                    const filtered = products.filter(p => p.categoria === categoria);
+
+                    filtered.forEach(product => {
+                        const item = document.createElement('div');
+                        item.className = 'product-item';
+                        item.innerHTML = `
+                            <div class="product-image-container">
+                                <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}" loading="lazy">
+                            </div>
+                            <h3>${product.nombre}</h3>
+                            <p class="product-price">$${product.precio.toLocaleString()}</p>
+                            <div class="selector-group">
+                                ${product.opciones.talles.map(talle => `<button class="selector-btn" onclick="selectOption(this)">${talle}</button>`).join('')}
+                            </div>
+                            <div class="selector-group" style="margin-bottom: 1rem;">
+                                ${product.opciones.colores.map(color => `<button class="selector-btn" onclick="selectOption(this); changeImage('img-${product.id}', '${color.imagen}')">${color.nombre}</button>`).join('')}
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar al Carrito</button>
+                        `;
+                        catalog.appendChild(item);
+                    });
+                });
+        }
+        const slides = document.querySelectorAll('.editorial-slide');
+        const sliderInner = document.getElementById('slider');
+        const indicatorsContainer = document.getElementById('indicators');
+
+        // Crear indicadores
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `indicator ${i === 0 ? 'active' : ''}`;
+            dot.onclick = () => goToSlide(i);
+            indicatorsContainer.appendChild(dot);
+        });
+
+        function updateSlider() {
+            sliderInner.style.transform = `translateX(-${currentSlide * 16.666}%)`;
+            document.querySelectorAll('.indicator').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        setInterval(() => {
+            moveSlide(1);
+        }, 4000);
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
         function selectOption(btn) { btn.parentElement.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
@@ -110,13 +221,6 @@
             const data = await res.json();
             window.location.href = data.url;
         }
-        setInterval(() => {
-            const slides = document.querySelectorAll('.editorial-carousel img');
-            let active = document.querySelector('.editorial-carousel img.active');
-            active.classList.remove('active');
-            let next = active.nextElementSibling || slides[0];
-            next.classList.add('active');
-        }, 4000);
         updateCartUI();
     </script>
 </body>
