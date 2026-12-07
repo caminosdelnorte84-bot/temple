@@ -3,12 +3,15 @@ export async function onRequestPost(context) {
     const cart = await request.json();
 
     // Transformar carrito para Mercado Pago
-    const items = cart.map(item => ({
-        title: item.nombre,
-        quantity: 1,
-        unit_price: Number(item.precio),
-        currency_id: 'ARS'
-    }));
+    const items = cart.map(item => {
+        const specs = [item.talle, item.color].filter(Boolean).join(' / ');
+        return {
+            title: specs ? `${item.nombre} (${specs})` : item.nombre,
+            quantity: 1,
+            unit_price: Number(item.precio),
+            currency_id: 'ARS'
+        };
+    });
 
     // Llamada a API de Mercado Pago
     const response = await fetch('https://api.mercadopago.com/checkout/preferences', {

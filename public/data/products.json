@@ -101,8 +101,8 @@
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
         {"nombre": "Negro", "imagen": "/images/aegis-negra.jpg"},
-        {"nombre": "Blanco", "imagen": "/images/aegis-blanca.jpg"},
-        {"nombre": "Verde", "imagen": "/images/aegis-verde.jpg"}
+        {"nombre": "Blanco", "imagen": "/images/aegis-negra.jpg"},
+        {"nombre": "Verde", "imagen": "/images/aegis-negra.jpg"}
       ]
     },
     "imagen": "/images/aegis-negra.jpg"

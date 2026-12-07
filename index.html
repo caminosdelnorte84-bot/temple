@@ -13,7 +13,7 @@
 
         .editorial-carousel { width: 100%; height: 100vh; margin: 0 auto; position: relative; overflow: hidden; background-color: #000; }
         .editorial-carousel-inner { display: flex; width: 600%; height: 100%; transition: transform 0.8s ease-in-out; }
-        .editorial-slide { width: 16.666%; height: 100%; background-size: cover; background-position: center; position: relative; display: flex; justify-content: center; align-items: center; }
+        .editorial-slide { width: calc(100% / 6); height: 100%; background-size: cover; background-position: center; position: relative; display: flex; justify-content: center; align-items: center; }
         .slide-overlay { background: rgba(0, 0, 0, 0.4); padding: 1.5rem; text-align: center; width: 80%; }
         .slide-overlay h2 { margin: 0 0 1rem 0; font-size: 1.5rem; letter-spacing: 0.15rem; }
 
@@ -94,7 +94,7 @@
                     <button class="slide-cta" onclick="filterCatalog('accesorios')">Ver Accesorios</button>
                 </div>
             </div>
-            <div class="editorial-slide" style="background-image: url('/images/11.jpg');">
+            <div class="editorial-slide" style="background-image: url('/images/stoic-balance-front.jpg');">
                 <div class="slide-overlay">
                     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
                     <h2>STOIC COLLECTION</h2>
@@ -110,64 +110,56 @@
     <div id="catalog"></div>
 
     <script>
-        fetch('/data/products.json')
-            .then(res => res.json())
-            .then(products => {
-                const catalog = document.getElementById('catalog');
-                products.forEach(product => {
-                    const item = document.createElement('div');
-                    item.className = 'product-item';
-                    item.innerHTML = `
-                        <div class="product-image-container">
-                            <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}" loading="lazy">
-                        </div>
-                        <h3>${product.nombre}</h3>
-                        <p class="product-price">$${product.precio.toLocaleString()}</p>
-                        <div class="selector-group">
-                            ${product.opciones.talles.map(talle => `<button class="selector-btn" onclick="selectOption(this)">${talle}</button>`).join('')}
-                        </div>
-                        <div class="selector-group" style="margin-bottom: 1rem;">
-                            ${product.opciones.colores.map(color => `<button class="selector-btn" onclick="selectOption(this); changeImage('img-${product.id}', '${color.imagen}')">${color.nombre}</button>`).join('')}
-                        </div>
-                        <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar al Carrito</button>
-                    `;
-                    catalog.appendChild(item);
-                });
-            });
+        const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect width='300' height='400' fill='%231a1a1a'/><text x='150' y='200' fill='%23666' font-size='13' text-anchor='middle'>Sin imagen</text></svg>";
 
-        function filterCatalog(categoria) {
+        let productsCache = null;
+        async function loadProducts() {
+            if (productsCache) return productsCache;
+            const res = await fetch('/data/products.json');
+            productsCache = await res.json();
+            return productsCache;
+        }
+
+        function productCard(product) {
+            const item = document.createElement('div');
+            item.className = 'product-item';
+            item.dataset.id = product.id;
+            item.innerHTML = `
+                <div class="product-image-container">
+                    <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}" loading="lazy">
+                </div>
+                <h3>${product.nombre}</h3>
+                <p class="product-price">$${product.precio.toLocaleString()}</p>
+                <div class="selector-group" data-group="talles">
+                    ${product.opciones.talles.map((talle, i) => `<button class="selector-btn ${i === 0 ? 'active' : ''}" onclick="selectOption(this)">${talle}</button>`).join('')}
+                </div>
+                <div class="selector-group" data-group="colores" style="margin-bottom: 1rem;">
+                    ${product.opciones.colores.map((color, i) => `<button class="selector-btn ${i === 0 ? 'active' : ''}" onclick="selectOption(this); changeImage('img-${product.id}', '${color.imagen}')">${color.nombre}</button>`).join('')}
+                </div>
+                <button class="add-to-cart" onclick="addToCart('${product.id}')">Agregar al Carrito</button>
+            `;
+            const img = item.querySelector('img');
+            img.addEventListener('error', () => { img.onerror = null; img.src = PLACEHOLDER_IMG; });
+            return item;
+        }
+
+        function renderProducts(list) {
             const catalog = document.getElementById('catalog');
             catalog.innerHTML = '';
-
-            fetch('/data/products.json')
-                .then(res => res.json())
-                .then(products => {
-                    const filtered = products.filter(p => p.categoria === categoria);
-
-                    filtered.forEach(product => {
-                        const item = document.createElement('div');
-                        item.className = 'product-item';
-                        item.innerHTML = `
-                            <div class="product-image-container">
-                                <img id="img-${product.id}" src="${product.imagen}" alt="${product.nombre}" loading="lazy">
-                            </div>
-                            <h3>${product.nombre}</h3>
-                            <p class="product-price">$${product.precio.toLocaleString()}</p>
-                            <div class="selector-group">
-                                ${product.opciones.talles.map(talle => `<button class="selector-btn" onclick="selectOption(this)">${talle}</button>`).join('')}
-                            </div>
-                            <div class="selector-group" style="margin-bottom: 1rem;">
-                                ${product.opciones.colores.map(color => `<button class="selector-btn" onclick="selectOption(this); changeImage('img-${product.id}', '${color.imagen}')">${color.nombre}</button>`).join('')}
-                            </div>
-                            <button class="add-to-cart" onclick="addToCart('${product.id}', '${product.nombre}', ${product.precio})">Agregar al Carrito</button>
-                        `;
-                        catalog.appendChild(item);
-                    });
-                });
+            list.forEach(product => catalog.appendChild(productCard(product)));
         }
+
+        async function filterCatalog(categoria) {
+            const products = await loadProducts();
+            renderProducts(products.filter(p => p.categoria === categoria));
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        loadProducts().then(products => renderProducts(products));
         const slides = document.querySelectorAll('.editorial-slide');
         const sliderInner = document.getElementById('slider');
         const indicatorsContainer = document.getElementById('indicators');
+        let currentSlide = 0;
 
         // Crear indicadores
         slides.forEach((_, i) => {
@@ -200,26 +192,54 @@
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
         function selectOption(btn) { btn.parentElement.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-        function changeImage(imgId, newSrc) { document.getElementById(imgId).src = newSrc; }
+        function changeImage(imgId, newSrc) {
+            const img = document.getElementById(imgId);
+            img.src = newSrc;
+        }
+        function getSelectedOptions(itemId) {
+            const item = document.querySelector(`.product-item[data-id="${itemId}"]`);
+            if (!item) return { talle: '', color: '' };
+            const talle = item.querySelector('[data-group="talles"] .selector-btn.active')?.textContent ?? '';
+            const color = item.querySelector('[data-group="colores"] .selector-btn.active')?.textContent ?? '';
+            return { talle, color };
+        }
         function updateCartUI() {
             const cartItems = document.getElementById('cart-items');
             cartItems.innerHTML = '';
             let total = 0;
             cart.forEach((item, i) => {
                 total += item.precio;
-                cartItems.innerHTML += `<div>${item.nombre} - $${item.precio} <button onclick="removeFromCart(${i})">x</button></div>`;
+                const detalle = [item.talle, item.color].filter(Boolean).join(' · ');
+                cartItems.innerHTML += `<div>${item.nombre}${detalle ? ` <small>(${detalle})</small>` : ''} - $${item.precio.toLocaleString()} <button onclick="removeFromCart(${i})">x</button></div>`;
             });
             document.getElementById('cart-count').innerText = cart.length;
-            document.getElementById('cart-total').innerText = 'Total: $' + total;
+            document.getElementById('cart-total').innerText = 'Total: $' + total.toLocaleString();
             localStorage.setItem('cart', JSON.stringify(cart));
         }
-        function addToCart(id, nombre, precio) { cart.push({id, nombre, precio}); updateCartUI(); }
+        async function addToCart(id) {
+            const products = await loadProducts();
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const { talle, color } = getSelectedOptions(id);
+            if (!talle) { alert('Seleccioná un talle para agregar al carrito'); return; }
+            cart.push({ id, nombre: product.nombre, precio: product.precio, talle, color });
+            updateCartUI();
+        }
         function removeFromCart(i) { cart.splice(i, 1); updateCartUI(); }
         function toggleCart() { document.getElementById('cart-overlay').classList.toggle('open'); }
         async function checkout() {
-            const res = await fetch('/checkout', { method: 'POST', body: JSON.stringify(cart) });
-            const data = await res.json();
-            window.location.href = data.url;
+            if (cart.length === 0) { alert('Tu carrito está vacío'); return; }
+            try {
+                const res = await fetch('/checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(cart)
+                });
+                const data = await res.json();
+                window.location.href = data.url;
+            } catch (err) {
+                alert('No se pudo procesar el pago. Probá de nuevo.');
+            }
         }
         updateCartUI();
     </script>
