@@ -45,6 +45,96 @@
         #cart-icon { position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; }
         #cart-overlay { position: fixed; top: 0; right: -100%; width: 350px; height: 100%; background: #000; z-index: 1001; padding: 2rem; transition: right 0.3s; }
         #cart-overlay.open { right: 0; }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+        /* Tablet: 768px - 1024px */
+        @media (max-width: 1024px) {
+            #catalog { gap: 2.5rem; width: 95%; max-width: 100%; margin: 2.5rem auto; }
+            .product-image-container { aspect-ratio: 4 / 5; }
+            .product-price { font-size: 1.1rem; }
+            .slide-cta { padding: 0.7rem 1.2rem; font-size: 0.8rem; }
+            .carousel-btn { padding: 0.8rem; }
+        }
+
+        /* Mobile large: 600px - 768px */
+        @media (max-width: 768px) {
+            #catalog { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; margin: 2rem auto; }
+            .editorial-carousel { height: 80vh; min-height: 500px; }
+            .slide-overlay h2 { font-size: 1.3rem; letter-spacing: 0.1rem; }
+            .slide-cta { padding: 0.6rem 1rem; font-size: 0.75rem; }
+            .selector-btn { padding: 0.35rem 0.7rem; font-size: 0.65rem; }
+            .add-to-cart { padding: 0.8rem 1.5rem; font-size: 0.65rem; letter-spacing: 0.15rem; }
+            #cart-overlay { width: 300px; }
+            .carousel-btn.prev { left: 5px; }
+            .carousel-btn.next { right: 5px; }
+        }
+
+        /* Mobile small: < 600px */
+        @media (max-width: 600px) {
+            #catalog { grid-template-columns: 1fr; gap: 1.5rem; width: 95%; margin: 1.5rem auto; }
+            .editorial-carousel { height: 70vh; min-height: 400px; }
+            .slide-overlay { width: 95%; padding: 0.8rem; }
+            .slide-overlay h2 { font-size: 1rem; letter-spacing: 0.05rem; margin-bottom: 0.8rem; }
+            .slide-cta { padding: 0.5rem 1rem; font-size: 0.7rem; }
+            .product-image-container { aspect-ratio: 3 / 4; }
+            .product-price { font-size: 1rem; }
+            .selector-group { gap: 0.35rem; }
+            .selector-btn { padding: 0.3rem 0.6rem; font-size: 0.6rem; }
+            .add-to-cart { padding: 0.7rem 1.2rem; font-size: 0.6rem; letter-spacing: 0.1rem; margin-top: 1rem; }
+            #cart-icon { top: 15px; right: 15px; font-size: 1.2rem; }
+            #cart-overlay { width: 100%; right: -100%; padding: 1.5rem 1rem; }
+            #cart-overlay.open { right: 0; }
+            .carousel-btn { display: none; } /* Hide arrows on very small screens */
+            .carousel-indicators { bottom: 5px; gap: 8px; }
+            .indicator { width: 8px; height: 8px; }
+        }
+
+        /* Extra small: < 400px */
+        @media (max-width: 400px) {
+            #catalog { grid-template-columns: 1fr; gap: 1rem; }
+            .slide-overlay h2 { font-size: 0.9rem; }
+            .slide-cta { padding: 0.45rem 0.8rem; font-size: 0.65rem; }
+            .product-image-container { aspect-ratio: 1 / 1.2; }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .editorial-carousel { height: 100vh; }
+            .slide-overlay { padding: 1rem; }
+            .slide-overlay h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+            #catalog { margin: 1rem auto; }
+        }
+
+        /* High DPI / Retina */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .product-image-container img { image-rendering: -webkit-optimize-contrast; }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-carousel-inner,
+            .product-image-container img,
+            #cart-overlay,
+            .selector-btn,
+            .add-to-cart,
+            .slide-cta {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* Focus visible for accessibility */
+        .slide-cta:focus-visible,
+        .selector-btn:focus-visible,
+        .add-to-cart:focus-visible,
+        .carousel-btn:focus-visible,
+        .indicator:focus-visible,
+        .checkout-btn:focus-visible,
+        #cart-icon:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>

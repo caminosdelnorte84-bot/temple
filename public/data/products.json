@@ -129,5 +129,71 @@
       ]
     },
     "imagen": "/images/temple-roja.png"
+  },
+  {
+    "id": "remera-memento-mori-01",
+    "categoria": "stoic",
+    "nombre": "Remera Memento Mori",
+    "precio": 35000,
+    "descripcion": "Remera Memento Mori - Calidad premium, corte clásico, 100% algodón.",
+    "historia": "Recordatorio estoico de la fugacidad: Temple XV fusiona filosofía y estilo urbano.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "180 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
+      "colores": [
+        {"nombre": "Blanco", "imagen": "/images/memento-mori-blanco.png"},
+        {"nombre": "Gris", "imagen": "/images/memento-mori-gris.png"},
+        {"nombre": "Negro", "imagen": "/images/memento-mori-negro.png"},
+        {"nombre": "Rojo", "imagen": "/images/memento-mori-rojo.png"},
+        {"nombre": "Verde", "imagen": "/images/memento-mori-verde.png"}
+      ]
+    },
+    "imagen": "/images/memento-mori-blanco.png"
+  },
+  {
+    "id": "remera-carpe-diem-01",
+    "categoria": "stoic",
+    "nombre": "Remera Carpe Diem",
+    "precio": 35000,
+    "descripcion": "Remera Carpe Diem - Calidad premium, corte clásico, 100% algodón.",
+    "historia": "Aprovecha el día: Temple XV fusiona estoicismo clásico y estilo urbano.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "180 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
+      "colores": [
+        {"nombre": "Roja", "imagen": "/images/carpe-diem-rojo.png"},
+        {"nombre": "Negra", "imagen": "/images/carpe-diem-negra.png"},
+        {"nombre": "Verde", "imagen": "/images/carpe-diem-verde.png"}
+      ]
+    },
+    "imagen": "/images/carpe-diem-rojo.png"
+  },
+  {
+    "id": "remera-patience-01",
+    "categoria": "stoic",
+    "nombre": "Remera Patience",
+    "precio": 35000,
+    "descripcion": "Remera Patience - Calidad premium, corte clásico, 100% algodón.",
+    "historia": "La paciencia es la virtud del fuerte: Temple XV fusiona estoicismo y estilo urbano.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "180 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
+      "colores": [
+        {"nombre": "Azul", "imagen": "/images/patience-azul.jpeg"},
+        {"nombre": "Blanca", "imagen": "/images/patience-blanca-frente.jpeg"},
+        {"nombre": "Negra", "imagen": "/images/patience-negra.jpeg"},
+        {"nombre": "Bordo", "imagen": "/images/patience-bordo.jpeg"}
+      ]
+    },
+    "imagen": "/images/patience-azul.jpeg"
   }
 ]
