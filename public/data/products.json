@@ -106,5 +106,28 @@
       ]
     },
     "imagen": "/images/aegis-negra.jpg"
+  },
+  {
+    "id": "temple-stoic-01",
+    "categoria": "stoic",
+    "nombre": "Remera Temple Stoic",
+    "precio": 35000,
+    "descripcion": "Remera Stoic Temple - Calidad premium, corte clásico, 100% algodón.",
+    "historia": "De la filosofía stoicidad al estilo urbano: Temple XV fusiona resistencia y estética.",
+    "especificaciones": {
+      "material": "100% Algodón Premium",
+      "gramaje": "180 GSM"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
+      "colores": [
+        {"nombre": "Roja", "imagen": "/images/temple-roja.png"},
+        {"nombre": "Negra", "imagen": "/images/temple-negra.png"},
+        {"nombre": "Verde", "imagen": "/images/temple-verde.png"},
+        {"nombre": "Azul", "imagen": "/images/temple-azul.png"},
+        {"nombre": "Blanca", "imagen": "/images/temple-blanca.png"}
+      ]
+    },
+    "imagen": "/images/temple-roja.png"
   }
 ]
