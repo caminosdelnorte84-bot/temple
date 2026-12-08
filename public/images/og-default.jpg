@@ -1,0 +1,12 @@
+Add-Type -AssemblyName System.Drawing
+$bmp = New-Object System.Drawing.Bitmap(1200, 630)
+$gr = [System.Drawing.Graphics]::FromImage($bmp)
+$gr.Clear([System.Drawing.Color]::Black)
+$font = New-Object System.Drawing.Font("Arial", 48, [System.Drawing.FontStyle]::Regular)
+$brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+$gr.DrawString("Temple XV", $font, $brush, 550, 300, [System.Drawing.StringFormat]::Center)
+$bmp.Save("C:\Users\Jorge\Documents\GitHub\Temple\public\images\og-default.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+$bmp.Dispose()
+$gr.Dispose()
+Write-Host "Created og-default.jpg 1200x630"
+Exit 0
