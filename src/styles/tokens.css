@@ -1,0 +1,69 @@
+/* Temple XV — Design Tokens (context/02-diseno-ui.md) */
+:root {
+  /* Palette */
+  --color-bg: #0D0D0D;
+  --color-surface: #1A1A1A;
+  --color-surface-raised: #262626;
+  --color-text: #FFFFFF;
+  --color-text-muted: #A3A3A3;
+  --color-primary: #FFFFFF;
+  --color-accent: #C9A961;
+  --color-danger: #E5484D;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Typography */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-brand: 'Anticva', sans-serif;
+
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.875rem;   /* 14px */
+  --font-md: 1rem;       /* 16px */
+  --font-lg: 1.1875rem;  /* 19px */
+  --font-xl: 1.5rem;     /* 24px */
+  --font-2xl: 2rem;      /* 32px */
+  --font-3xl: 2.5rem;    /* 40px */
+
+  /* Spacing (scale of 4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Layout */
+  --nav-h: 64px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --max-width: 1200px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* Layers (z-index stack from 02-diseno-ui.md §5.6) */
+  --z-filters: 80;
+  --z-nav: 90;
+  --z-scrim: 1001;
+  --z-cart: 1002;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 72px;
+    --font-lg: 1.25rem;
+    --font-xl: 1.6875rem;
+    --font-2xl: 2.25rem;
+    --font-3xl: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 88px;
+  }
+}

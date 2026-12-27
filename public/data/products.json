@@ -35,13 +35,14 @@
     "opciones": {
       "talles": ["M", "L", "XL", "XXL"],
       "colores": [
-        {"nombre": "Blanca", "imagen": "/images/over1.jpg"},
-        {"nombre": "Gris", "imagen": "/images/over2.jpg"},
-        {"nombre": "Azul", "imagen": "/images/over1.jpg"},
-        {"nombre": "Roja", "imagen": "/images/over2.jpg"}
+        {"nombre": "Blanca", "imagen": "/images/over-blanco.jpg"},
+        {"nombre": "Negra", "imagen": "/images/over-negro.jpg"},
+        {"nombre": "Gris Topo", "imagen": "/images/over-gris-topo.jpg"},
+        {"nombre": "Melange", "imagen": "/images/over-melange.jpg"},
+        {"nombre": "Roja", "imagen": "/images/over-rojo.jpg"}
       ]
     },
-    "imagen": "/images/over1.jpg"
+    "imagen": "/images/over-blanco.jpg"
   },
   {
     "id": "chomba-pique-01",
@@ -195,5 +196,24 @@
       ]
     },
     "imagen": "/images/patience-azul.jpeg"
+  },
+  {
+    "id": "musculosa-oversize-lavada-01",
+    "categoria": "oversize",
+    "nombre": "Sudadera / Musculosa Oversize Lavada",
+    "precio": 35000,
+    "descripcion": "Prenda sin mangas de corte oversize en algodón lavado negro con estampado vertical minimalista en tinta blanca.",
+    "historia": "Algodón lavado de calce holgado con estampado vertical minimalista en tinta blanca, pensado para sumar presencia limpia sin recargar el look.",
+    "especificaciones": {
+      "material": "Algodón lavado",
+      "gramaje": "Por confirmar"
+    },
+    "opciones": {
+      "talles": ["S", "M", "L", "XL"],
+      "colores": [
+        {"nombre": "Negro lavado", "imagen": "/images/musculosa-lavada-negra.jpg"}
+      ]
+    },
+    "imagen": "/images/musculosa-lavada-negra.jpg"
   }
 ]

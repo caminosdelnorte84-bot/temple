@@ -91,4 +91,18 @@ values
     '/images/aegis-negra.jpg',
     '{"disponible":true,"talles":{"S":4,"M":6,"L":6,"XL":4,"XXL":2,"3XL":2}}'::jsonb,
     now()
+  ),
+  -- 6) Sudadera / Musculosa Oversize Lavada — 35000 ARS
+  (
+    gen_random_uuid(), 'musculosa-oversize-lavada-01', 'oversize', 'Sudadera / Musculosa Oversize Lavada', 35000,
+    'Prenda sin mangas de corte oversize en algodón lavado negro con estampado vertical minimalista en tinta blanca.',
+    'Algodón lavado de calce holgado con estampado vertical minimalista en tinta blanca, pensado para sumar presencia limpia sin recargar el look.',
+    '{"material":"Algodón lavado","gramaje":"Por confirmar"}'::jsonb,
+    '{"talles":["S","M","L","XL"],
+      "colores":[
+        {"nombre":"Negro lavado","imagen":"/images/musculosa-lavada-negra.jpg"}
+      ]}'::jsonb,
+    '/images/musculosa-lavada-negra.jpg',
+    '{"disponible":true,"talles":{"S":0,"M":0,"L":0,"XL":0}}'::jsonb,
+    now()
   );
