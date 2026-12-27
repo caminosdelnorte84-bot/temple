@@ -1,0 +1,454 @@
+import { useState, useEffect, memo } from "react";
+import { Edit, Plus } from 'lucide-react';
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { orderSchema, type OrderFormValues, type OrderItem } from "../schemas/orderSchema";
+import { useCatalogStore } from "../../../store/useCatalogStore";
+import { useCrmStore, type CustomerBalance } from "../../crm/store/useCrmStore";
+import { useTenantStore } from "../../../store/useTenantStore";
+import { supabase } from "../../../lib/supabase";
+import Swal from "sweetalert2";
+import type { Database } from "../../../shared/types/database.types";
+
+import { OrderMatrixModal } from "./OrderMatrixModal";
+import type { OrderDesignMeta } from "./OrderDesignLink";
+import { OrderHeader } from "./OrderHeader";
+import { OrderItems } from "./OrderItems";
+import { OrderActions } from "./OrderActions";
+
+interface OrderFormProps {
+  orderToEdit?: {
+    id: string;
+    due_date?: string;
+    customer_name?: string;
+    status?: string;
+    business_unit?: string;
+    items?: OrderItem[];
+    notes?: string;
+    total_amount?: number;
+    advance_payment?: number;
+    customer_id?: string;
+    design_id?: string | null;
+    design_product?: string | null;
+    design_verdict?: 'ok' | 'warn' | 'bad' | null;
+    design_client_approved?: boolean | null;
+    design_quantity?: number | null;
+    design_type?: string | null;
+  } | null;
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+const mapStatusToEnglish = (status?: string): 'PENDING' | 'PARTIAL' | 'DELIVERED' | 'CANCELLED' => {
+  const s = status?.toUpperCase();
+  if (s === 'PENDIENTE' || s === 'PENDING') return 'PENDING';
+  if (s === 'PARCIAL' || s === 'PARTIAL') return 'PARTIAL';
+  if (s === 'FINALIZADO' || s === 'ENTREGADO' || s === 'DELIVERED') return 'DELIVERED';
+  if (s === 'CANCELADO' || s === 'CANCELLED') return 'CANCELLED';
+  return 'PENDING';
+};
+
+export const OrderForm = memo(
+  ({ orderToEdit, onClose, onSuccess }: OrderFormProps) => {
+    const {
+      products,
+      fetchAllCatalogs,
+    } = useCatalogStore();
+    
+    // Ahora balances tiene el tipo correcto CustomerBalance[] importado desde useCrmStore
+    const { balances, fetchBalances } = useCrmStore();
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [selectedClientId, setSelectedClientId] = useState(
+      orderToEdit?.customer_id || "CONSUMIDOR_FINAL",
+    );
+    const [activeMatrixIndex, setActiveMatrixIndex] = useState<number | null>(
+      null,
+    );
+    const [designMeta, setDesignMeta] = useState<OrderDesignMeta>({
+      designId: orderToEdit?.design_id || null,
+      productName: orderToEdit?.design_product || null,
+      modelId: null,
+      quantity: typeof orderToEdit?.design_quantity === 'number' && orderToEdit.design_quantity >= 1
+        ? orderToEdit.design_quantity
+        : 1,
+      verdict: orderToEdit?.design_verdict ?? null,
+      clientApproved: orderToEdit?.design_client_approved || false,
+    });
+
+    const [showNewCustomerModal, setShowNewCustomerModal] = useState(false);
+    const [newCustomerDraft, setNewCustomerDraft] = useState({ name: "", phone: "", cuit: "", email: "" });
+    const [newCustomerSaving, setNewCustomerSaving] = useState(false);
+
+    const handleDesignMetaChange = (patch: Partial<OrderDesignMeta>) =>
+      setDesignMeta((prev) => ({ ...prev, ...patch }));
+
+    const handleCreateCustomer = async () => {
+      const name = newCustomerDraft.name.trim();
+      if (!name || newCustomerSaving) return;
+      setNewCustomerSaving(true);
+      try {
+        const { addCustomer } = useCrmStore.getState();
+        await addCustomer({
+          name: name.toUpperCase(),
+          type: "MINORISTA",
+          phone: newCustomerDraft.phone.trim() || null,
+          email: newCustomerDraft.email.trim() || null,
+          cuit: newCustomerDraft.cuit.trim() || null,
+          balance: 0,
+          is_supplier: false,
+        });
+        const updated = useCrmStore.getState().balances;
+        const found = updated.find((c) => c.name === name.toUpperCase());
+        if (found) setSelectedClientId(found.id);
+        setNewCustomerDraft({ name: "", phone: "", cuit: "", email: "" });
+        setShowNewCustomerModal(false);
+      } catch (err) {
+        Swal.fire("Error", (err as Error).message, "error");
+      } finally {
+        setNewCustomerSaving(false);
+      }
+    };
+
+    useEffect(() => {
+      const sync = async () => {
+        if (!products || products.length === 0) await fetchAllCatalogs();
+        if (!balances || balances.length === 0) await fetchBalances();
+      };
+      sync();
+    }, [products, balances, fetchAllCatalogs, fetchBalances]);
+
+    const { control, handleSubmit, watch, setValue } =
+      useForm<OrderFormValues>({
+        resolver: zodResolver(orderSchema) as never,
+        defaultValues: orderToEdit
+          ? {
+              dueDate: orderToEdit.due_date
+                ? orderToEdit.due_date.substring(0, 10)
+                : new Date().toISOString().split("T")[0],
+              customerName: orderToEdit.customer_name || "Consumidor Final",
+              status: mapStatusToEnglish(orderToEdit.status),
+              businessUnit: (orderToEdit.business_unit || "ROJO_SHOWROOM") as "GENERAL" | "RAICES" | "RJ_CO" | "BITA_IT" | "ROJO_SHOWROOM" | "UNIFORMES",
+              items: orderToEdit.items || [],
+              totalAmount: Number(orderToEdit.total_amount || 0),
+              advancePayment: Number(orderToEdit.advance_payment || 0),
+              notes: orderToEdit.notes || '',
+            }
+          : {
+              dueDate: new Date().toISOString().split("T")[0],
+              customerName: "Consumidor Final",
+              status: "PENDING",
+              businessUnit: "ROJO_SHOWROOM",
+              items: [],
+              totalAmount: 0,
+              advancePayment: 0,
+              notes: '',
+            },
+      });
+
+    const watchItems = watch("items") || [];
+
+    useEffect(() => {
+      if (selectedClientId && selectedClientId !== "CONSUMIDOR_FINAL") {
+        const c = balances.find((x: CustomerBalance) => x.id === selectedClientId);
+        if (c) setValue("customerName", c.name);
+      } else {
+        setValue("customerName", "Consumidor Final");
+      }
+    }, [selectedClientId, balances, setValue]);
+
+    const onSubmit = async (data: OrderFormValues) => {
+      if (isSubmitting) return;
+      setIsSubmitting(true);
+
+      try {
+        const companyId = useTenantStore.getState().activeCompanyId;
+        if (!companyId) throw new Error('Acción rechazada: Falta ID de compañía activa (Tenant).');
+
+        if (designMeta.verdict === 'bad' && !designMeta.clientApproved) {
+          setIsSubmitting(false);
+          Swal.fire(
+            'Diseño pixelado',
+            "El diseño seleccionado no alcanza calidad para el producto elegido. Pedí aprobación al cliente y marcá la casilla, o cambiá el diseño/producto.",
+            "warning",
+          );
+          return;
+        }
+
+        let totalOrdered = 0;
+        let totalDelivered = 0;
+
+        (data.items || []).forEach((item) => {
+          (item.variations || []).forEach((v) => {
+            totalOrdered += Number(v.quantityOrdered || 0);
+            totalDelivered += Number(v.quantityDelivered || 0);
+          });
+        });
+
+        let newStatus = data.status;
+        if (
+          newStatus !== "CANCELLED" &&
+          newStatus !== "DELIVERED" &&
+          totalOrdered > 0
+        ) {
+          if (totalDelivered >= totalOrdered) newStatus = "DELIVERED";
+          else if (totalDelivered > 0) newStatus = "PARTIAL";
+          else newStatus = "PENDING";
+        }
+
+        const orderPayload = {
+          company_id: companyId,
+          due_date: data.dueDate,
+          customer_name: data.customerName,
+          status: newStatus,
+          business_unit: data.businessUnit,
+          total_amount: Number(data.totalAmount || 0),
+          advance_payment: Number(data.advancePayment || 0),
+          notes: data.notes || '',
+          items: data.items as never, // JSONB backup required by schema
+          customer_id: selectedClientId === "CONSUMIDOR_FINAL" ? null : selectedClientId,
+          design_id: designMeta.designId ?? null,
+          design_product: designMeta.designId ? designMeta.productName : null,
+          design_verdict: designMeta.designId ? designMeta.verdict : null,
+          design_client_approved: designMeta.clientApproved,
+          design_approved_at:
+            designMeta.verdict === 'bad' && designMeta.clientApproved
+              ? new Date().toISOString()
+              : null,
+          design_quantity: designMeta.quantity,
+          design_type: designMeta.modelId
+            ? "3d"
+            : designMeta.designId
+              ? "subli"
+              : (orderToEdit?.design_type ?? null),
+        };
+
+        const upsertPayload: Database['public']['Tables']['orders']['Insert'] = orderToEdit
+          ? { id: orderToEdit.id, ...orderPayload }
+          : orderPayload;
+
+        // 1. Inserción o Actualización de la tabla 'orders'
+        const { data: savedOrder, error: orderError } = await supabase
+          .from("orders")
+          .upsert(upsertPayload, {
+            onConflict: "id",
+          })
+          .select('id')
+          .single();
+
+        if (orderError) throw orderError;
+        if (!savedOrder) throw new Error("No se pudo recuperar el ID de la orden guardada.");
+
+        // 2. Mapeo relacional atómico para la tabla 'order_items' (Schema Enforcement)
+        const flatOrderItems = (data.items || []).flatMap((item) => 
+          (item.variations || []).map((v) => ({
+            order_id: savedOrder.id,
+            variant_id: v.variantId || null,
+            quantity: Number(v.quantityOrdered || 0),
+            price: 0 // Nota: El form actual no trae precio por variation en Hoja de Ruta, seteamos 0 por compatibilidad
+          }))
+        ).filter(item => item.variant_id && item.quantity > 0);
+
+        if (orderToEdit) {
+          // Si editamos, borramos los items viejos para recrear la relación
+          const { error: delError } = await supabase.from('order_items').delete().eq('order_id', savedOrder.id);
+          if (delError) console.warn('[OrderForm] Falla limpiando order_items antiguos', delError);
+        }
+
+        if (flatOrderItems.length > 0) {
+          const { error: itemsError } = await supabase.from('order_items').insert(flatOrderItems as never);
+          if (itemsError) throw new Error(`Error vinculando items relacionales: ${itemsError.message}`);
+        }
+
+        Swal.fire({
+          icon: "success",
+          title: "Hoja de Ruta Guardada",
+          toast: true,
+          position: "top-end",
+          timer: 2000,
+          showConfirmButton: false,
+        });
+        onSuccess();
+      } catch (e: unknown) {
+        console.error('Falla en la orden:', e);
+        Swal.fire("Error Crítico de Servidor", (e as Error).message, "error");
+      } finally {
+        setIsSubmitting(false);
+      }
+    };
+
+    const onValidationError = (errors: Record<string, { message?: string } | undefined>) => {
+      const messages = Object.values(errors).map((e) => e?.message).filter(Boolean) as string[];
+      const detail =
+        messages.length > 0
+          ? messages.slice(0, 3).join(" · ") + (messages.length > 3 ? ` · +${messages.length - 3} más` : "")
+          : "Revisá el formulario y completá los campos obligatorios.";
+      Swal.fire("Faltan datos para confirmar", detail, "warning");
+    };
+
+    return (
+      <>
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-40 flex justify-end" style={{ overscrollBehavior: 'contain' }}>
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 h-full overflow-y-auto animate-in slide-in-from-right duration-300 shadow-2xl flex flex-col">
+            <header className="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-20">
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter italic">
+                {orderToEdit ? <><Edit className="w-4 h-4 text-slate-600" aria-hidden /><span> EDITAR PEDIDO</span></> : <><Plus className="w-4 h-4 text-slate-600" aria-hidden /><span> NUEVA HOJA DE RUTA</span></>}
+              </h2>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Cerrar formulario"
+                className="p-2 hover:bg-rose-50 dark:hover:bg-rose-900/20 text-slate-400 hover:text-rose-500 rounded-full transition-colors font-black"
+              >
+                ✕
+              </button>
+            </header>
+
+            <OrderHeader
+              control={control}
+              selectedClientId={selectedClientId}
+              setSelectedClientId={setSelectedClientId}
+              balances={balances}
+              designMeta={designMeta}
+              handleDesignMetaChange={handleDesignMetaChange}
+              setShowNewCustomerModal={setShowNewCustomerModal}
+            />
+
+            <OrderItems
+              control={control}
+              watchItems={watchItems}
+              products={products}
+              activeCompanyId={useTenantStore.getState().activeCompanyId}
+              setActiveMatrixIndex={setActiveMatrixIndex}
+            />
+
+            <OrderActions
+              onSubmit={onSubmit}
+              onClose={onClose}
+              isSubmitting={isSubmitting}
+              setIsSubmitting={setIsSubmitting}
+            />
+
+            <footer className="p-8 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 sticky bottom-0 z-20">
+              <button
+                type="submit"
+                onClick={handleSubmit(onSubmit, onValidationError)}
+                disabled={isSubmitting}
+                className="w-full py-5 bg-blue-600 hover:bg-blue-500 text-white rounded-3xl font-black text-sm uppercase tracking-[0.2em] shadow-xl shadow-blue-500/20 active:scale-95 transition-colors transition-transform transition-shadow"
+              >
+                {isSubmitting ? "GUARDANDO..." : "CONFIRMAR HOJA DE RUTA"}
+              </button>
+            </footer>
+          </div>
+        </div>
+
+        {activeMatrixIndex !== null && (() => {
+          const foundProduct = products?.find(
+            (p) => p.name === watchItems[activeMatrixIndex]?.productName,
+          );
+          return foundProduct ? (
+            <OrderMatrixModal
+              product={foundProduct}
+              currentVariations={(watchItems[activeMatrixIndex]?.variations as never) || []}
+              onSave={(newVariations) => {
+                setValue(`items.${activeMatrixIndex}.variations`, newVariations as never);
+                setActiveMatrixIndex(null);
+              }}
+              onClose={() => setActiveMatrixIndex(null)}
+              onRequestNewVariant={() => {}}
+            />
+          ) : null;
+        })()}
+
+        {showNewCustomerModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div
+              className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
+              onClick={() => setShowNewCustomerModal(false)}
+            />
+            <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <header className="px-6 pt-6 pb-4">
+                <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <Plus className="w-5 h-5 text-blue-600" />
+                  Nuevo cliente
+                </h3>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-1">
+                  Se creará y seleccionará automáticamente
+                </p>
+              </header>
+              <div className="px-6 space-y-3 pb-6">
+                <div>
+                  <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-1">
+                    Nombre / Razón social <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    autoFocus
+                    value={newCustomerDraft.name}
+                    onChange={(e) => setNewCustomerDraft((d) => ({ ...d, name: e.target.value }))}
+                    placeholder="Ej. ACME SA"
+                    className="w-full p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-bold focus-visible:ring-2 focus-visible:ring-blue-500 outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-1">
+                      Teléfono
+                    </label>
+                    <input
+                      value={newCustomerDraft.phone}
+                      onChange={(e) => setNewCustomerDraft((d) => ({ ...d, phone: e.target.value }))}
+                      placeholder="+54 9 11 ..."
+                      className="w-full p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-bold focus-visible:ring-2 focus-visible:ring-blue-500 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-1">
+                      CUIT
+                    </label>
+                    <input
+                      value={newCustomerDraft.cuit}
+                      onChange={(e) => setNewCustomerDraft((d) => ({ ...d, cuit: e.target.value }))}
+                      placeholder="30-12345678-9"
+                      className="w-full p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-bold focus-visible:ring-2 focus-visible:ring-blue-500 outline-none"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-1">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={newCustomerDraft.email}
+                    onChange={(e) => setNewCustomerDraft((d) => ({ ...d, email: e.target.value }))}
+                    placeholder="ventas@acme.com"
+                    className="w-full p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-bold focus-visible:ring-2 focus-visible:ring-blue-500 outline-none"
+                  />
+                </div>
+              </div>
+              <footer className="px-6 pb-6 flex gap-3 bg-slate-50 dark:bg-slate-950/40">
+                <button
+                  type="button"
+                  onClick={() => setShowNewCustomerModal(false)}
+                  className="flex-1 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-black text-xs uppercase tracking-widest hover:bg-white dark:hover:bg-slate-800 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCreateCustomer}
+                  disabled={!newCustomerDraft.name.trim() || newCustomerSaving}
+                  className="flex-1 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-blue-500/20 transition-colors"
+                >
+                  {newCustomerSaving ? "Creando..." : "Crear cliente"}
+                </button>
+              </footer>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  },
+);
+
+OrderForm.displayName = "OrderForm";

@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/modules/pos/POSDashboard.tsx"
+        ],
+        "createdAt": "2026-10-25T20:39:02.527Z",
+        "reason": "intentional design choice"
+      },
+      {
+        "rule": "text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500",
+        "value": "*",
+        "files": [
+          "src/shared/components/ui/RaicesLogo.tsx"
+        ],
+        "createdAt": "2026-10-31T15:24:54.937Z",
+        "reason": "User confirmed: intentional brand logo gradient per reference screenshot"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/modules/inventory/pages/InventoryDashboard.tsx"
+        ],
+        "createdAt": "2026-12-12T17:44:00.000Z",
+        "reason": "Claude: border-l-4 on inventory table rows is functional stock-status color-coding (red/amber/green via stockStatus), pre-existing pattern, domain-appropriate; not a decorative card accent"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/modules/orders/components/OrderDesignLink.tsx"
+        ],
+        "createdAt": "2026-12-26T21:47:24.381Z",
+        "reason": "Design system uses violet branding for creation flows; confirmed by project standards"
+      }
+    ]
+  }
+}
