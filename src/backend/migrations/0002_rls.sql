@@ -52,8 +52,11 @@ create policy orders_insert_public
   to public
   with check (
     estado = 'pendiente'
+    and (user_ref is null or user_ref = auth.uid())
     and total > 0
     and jsonb_typeof(items) = 'array'
+    and jsonb_array_length(items) > 0
+    and not (payment ? 'transaction_id')
   );
 
 create policy orders_select_own
@@ -78,16 +81,12 @@ create policy orders_delete_service
 
 -- ============================================================
 -- cart_items: persistencia OPCIONAL de la UI (el carrito primario
--- es localStorage). anon_user_id es un UUID generado por el
--- cliente y guardado en localStorage: el acceso es "poseer" ese id
--- (no es auth real). El dato no es sensible (solo productos y
--- cantidades), por lo que la política pública está acotada a la
--- propia fila por anon_user_id vía claims del JWT solo cuando hay
--- login; para anon, se aplica to public usando (true) documentando
--- el alcance. Escritura de admin vía service_role.
+-- es localStorage). Nunca exponer filas de otros usuarios a anon:
+-- el sync opcional pasa por Cloudflare Functions con service_role
+-- filtrando por el anon_user_id del cliente.
 -- ============================================================
-create policy cart_items_public
+create policy cart_items_service
   on public.cart_items for all
-  to public
+  to service_role
   using (true)
   with check (true);

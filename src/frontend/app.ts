@@ -32,12 +32,6 @@ interface CarritoItem {
 const PLACEHOLDER_IMG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect width='300' height='400' fill='%231a1a1a'/><text x='150' y='200' fill='%23666' font-size='13' text-anchor='middle'>Sin imagen</text></svg>";
 
-// TODO(copia): estas dos frases viven en el script inline de index.html y NO están en
-// context/04-copy-seo.md ni en textos.ts. Se preservan tal cual (no se inventa copy nueva);
-// faltan como key en TEXTOS — pendiente del depto Copy/SEO.
-const COPY_TALLE_REQUERIDO = "Seleccioná un talle para agregar al carrito";
-const COPY_PAGO_FALLO = "No se pudo procesar el pago. Probá de nuevo.";
-
 const $ = (id: string): HTMLElement | null => document.getElementById(id);
 
 export function iniciar(): void {
@@ -49,7 +43,7 @@ export function iniciar(): void {
   // Regla 2: reemplazar textos estáticos del HTML con TEXTOS
   const overlayTitulo = document.querySelector<HTMLElement>("#cart-overlay h2");
   if (overlayTitulo) overlayTitulo.textContent = TEXTOS.carritoTitle;
-  const btnCheckout = document.querySelector<HTMLButtonElement>("#cart-overlay .btn-checkout");
+  const btnCheckout = document.querySelector<HTMLButtonElement>("#cart-overlay .checkout-btn");
   if (btnCheckout) btnCheckout.textContent = TEXTOS.finalizarCompra;
   document.querySelectorAll<HTMLImageElement>("[data-logo]").forEach((img) => {
     img.setAttribute("alt", TEXTOS.logoAlt);
@@ -134,24 +128,41 @@ export function iniciar(): void {
   loadProducts().then(renderProducts);
 
   // CARRUSEL
+  const carouselEl = document.querySelector<HTMLElement>(".editorial-carousel");
   const slides = document.querySelectorAll(".editorial-slide");
   const sliderInner = $("slider") as HTMLElement | null;
   const indicatorsContainer = $("indicators");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let currentSlide = 0;
+  let autoPlayId: number | null = null;
 
   slides.forEach((_, i) => {
-    const dot = document.createElement("div");
+    const dot = document.createElement("button");
+    dot.type = "button";
     dot.className = `indicator ${i === 0 ? "active" : ""}`;
-    dot.addEventListener("click", () => goToSlide(i));
+    dot.setAttribute("aria-label", `Ir a la diapositiva ${i + 1}`);
+    dot.setAttribute("aria-current", i === 0 ? "true" : "false");
+    dot.addEventListener("click", () => {
+      goToSlide(i);
+      restartAutoPlay();
+    });
     indicatorsContainer?.appendChild(dot);
   });
-  document.querySelector(".carousel-btn.prev")?.addEventListener("click", () => moveSlide(-1));
-  document.querySelector(".carousel-btn.next")?.addEventListener("click", () => moveSlide(1));
+  document.querySelector(".carousel-btn.prev")?.addEventListener("click", () => {
+    moveSlide(-1);
+    restartAutoPlay();
+  });
+  document.querySelector(".carousel-btn.next")?.addEventListener("click", () => {
+    moveSlide(1);
+    restartAutoPlay();
+  });
 
   function updateSlider(): void {
     if (sliderInner) sliderInner.style.transform = `translateX(-${currentSlide * 100}%)`;
     document.querySelectorAll(".indicator").forEach((dot, i) => {
-      (dot as HTMLElement).classList.toggle("active", i === currentSlide);
+      const isActive = i === currentSlide;
+      (dot as HTMLElement).classList.toggle("active", isActive);
+      dot.setAttribute("aria-current", isActive ? "true" : "false");
     });
   }
   function moveSlide(direction: number): void {
@@ -162,7 +173,25 @@ export function iniciar(): void {
     currentSlide = index;
     updateSlider();
   }
-  setInterval(() => moveSlide(1), 4000);
+  function startAutoPlay(): void {
+    if (prefersReducedMotion || slides.length < 2 || autoPlayId !== null) return;
+    autoPlayId = window.setInterval(() => moveSlide(1), 4000);
+  }
+  function stopAutoPlay(): void {
+    if (autoPlayId !== null) {
+      window.clearInterval(autoPlayId);
+      autoPlayId = null;
+    }
+  }
+  function restartAutoPlay(): void {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+  carouselEl?.addEventListener("mouseenter", stopAutoPlay);
+  carouselEl?.addEventListener("mouseleave", startAutoPlay);
+  carouselEl?.addEventListener("focusin", stopAutoPlay);
+  carouselEl?.addEventListener("focusout", startAutoPlay);
+  startAutoPlay();
 
   // CARRITO
   let cart: CarritoItem[] = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -197,11 +226,23 @@ export function iniciar(): void {
       total += item.precio;
       const detalle = [item.talle, item.color].filter(Boolean).join(" · ");
       const row = document.createElement("div");
-      row.innerHTML = `${item.nombre}${detalle ? ` <small>(${detalle})</small>` : ""} - $${item.precio.toLocaleString()} <button class="remove-item" data-remove="${i}" aria-label="${TEXTOS.carritoEliminar}">x</button>`;
+      row.className = "cart-item-row";
+      const label = document.createElement("span");
+      label.append(`${item.nombre}${detalle ? " " : ""}`);
+      if (detalle) {
+        const small = document.createElement("small");
+        small.textContent = `(${detalle})`;
+        label.appendChild(small);
+      }
+      label.append(` - $${item.precio.toLocaleString()}`);
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "remove-item";
+      removeBtn.setAttribute("aria-label", `${TEXTOS.carritoEliminar} ${item.nombre}`);
+      removeBtn.textContent = "x";
+      removeBtn.addEventListener("click", () => removeFromCart(i));
+      row.append(label, removeBtn);
       cartItems.appendChild(row);
-    });
-    cartItems.querySelectorAll<HTMLElement>(".remove-item").forEach((b) => {
-      b.addEventListener("click", () => removeFromCart(Number(b.dataset.remove)));
     });
     const count = $("cart-count");
     if (count) count.innerText = String(cart.length);
@@ -216,7 +257,7 @@ export function iniciar(): void {
     if (!product) return;
     const { talle, color } = getSelectedOptions(id);
     if (!talle) {
-      alert(COPY_TALLE_REQUERIDO);
+      alert(TEXTOS.talleRequerido);
       return;
     }
     cart.push({ id, nombre: product.nombre, precio: product.precio, talle, color });
@@ -230,10 +271,18 @@ export function iniciar(): void {
   }
 
   function toggleCart(): void {
-    $("cart-overlay")?.classList.toggle("open");
+    const overlay = $("cart-overlay");
+    if (!overlay) return;
+    const isOpen = overlay.classList.toggle("open");
+    $("cart-icon")?.setAttribute("aria-expanded", String(isOpen));
   }
   $("cart-icon")?.addEventListener("click", toggleCart);
   document.querySelector("#cart-overlay .cerrar")?.addEventListener("click", toggleCart);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("cart-overlay")?.classList.contains("open")) {
+      toggleCart();
+    }
+  });
 
   async function checkout(): Promise<void> {
     if (cart.length === 0) {
@@ -248,11 +297,11 @@ export function iniciar(): void {
         // Contrato 03 §3: el body es { cart: [...] }, no el array directo
         body: JSON.stringify({ cart }),
       });
-      const data: { url?: string } = await res.json();
-      if (data.url) window.location.href = data.url;
-      else alert(COPY_PAGO_FALLO);
+      const data: { url?: string; error?: string } = await res.json().catch(() => ({}));
+      if (res.ok && data.url) window.location.href = data.url;
+      else alert(TEXTOS.pagoFallo);
     } catch {
-      alert(COPY_PAGO_FALLO);
+      alert(TEXTOS.pagoFallo);
     }
   }
   btnCheckout?.addEventListener("click", () => void checkout());

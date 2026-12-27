@@ -101,9 +101,9 @@ begin
   insert into public.orders (user_ref, anon_user_id, items, total, shipping, payment, estado)
   values (
     case when payload -> 'user_ref' is not null and payload -> 'user_ref' <> 'null'::jsonb
-         then (payload -> 'user_ref')::text::uuid
+         then (payload ->> 'user_ref')::uuid
          else null end,
-    payload -> 'anon_user_id',
+    payload ->> 'anon_user_id',
     v_items,
     v_total::int,
     coalesce(payload -> 'shipping', '{"nombre":"","email":"","direccion":""}'::jsonb),
@@ -219,10 +219,14 @@ begin
   if v_status = 'approved' then
     update public.orders
     set estado = 'pagado',
-        payment = jsonb_set(payment, '{transaction_id}', to_jsonb(payload -> 'transaction_id')),
+        payment = case
+          when payload -> 'transaction_id' is not null
+          then jsonb_set(payment, '{transaction_id}', payload -> 'transaction_id')
+          else payment
+        end,
         updated_at = now()
     where id = v_order.id;
-    public.decrement_stock(v_order.items);
+    perform public.decrement_stock(v_order.items);
     v_final := 'pagado';
   elsif v_status in ('rejected', 'cancelled') then
     update public.orders

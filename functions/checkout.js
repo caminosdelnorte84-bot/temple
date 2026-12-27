@@ -17,61 +17,7 @@ export async function onRequestPost(context) {
     return json({ error: 'Método no permitido' }, 405);
   }
 
-  // 2) Body: debe ser un array no vacío de ítems válidos.
-  let cart;
-  try {
-    cart = await request.json();
-  } catch {
-    return json({ error: 'El body no es JSON válido' }, 400);
-  }
-
-  if (!Array.isArray(cart) || cart.length === 0) {
-    return json({ error: 'El carrito debe ser un array no vacío' }, 400);
-  }
-
-  const items = [];
-  for (const raw of cart) {
-    const nombreOk = raw && typeof raw.nombre === 'string' && raw.nombre.trim() !== '';
-    const precioOk =
-      raw &&
-      typeof raw.precio === 'number' &&
-      Number.isFinite(raw.precio) &&
-      raw.precio > 0;
-
-    if (!nombreOk || !precioOk) {
-      return json(
-        {
-          error:
-            'Cada ítem debe tener `nombre` (string no vacío) y `precio` (número positivo finito)',
-        },
-        400,
-      );
-    }
-
-    let quantity = 1;
-    if (raw.quantity !== undefined) {
-      if (typeof raw.quantity !== 'number' || !Number.isInteger(raw.quantity) || raw.quantity < 1) {
-        return json({ error: '`quantity` debe ser un entero positivo (o omitirse)' }, 400);
-      }
-      quantity = raw.quantity;
-    }
-
-    const specs = [raw.talle, raw.color].filter(Boolean).join(' / ');
-    items.push({
-      title: specs ? `${raw.nombre} (${specs})` : raw.nombre,
-      quantity,
-      unit_price: raw.precio,
-      currency_id: 'ARS',
-    });
-  }
-
-  // 3) Token de Mercado Pago (no exponer el secreto en la respuesta).
-  const mpToken = env.MP_ACCESS_TOKEN;
-  if (!mpToken) {
-    return json({ error: 'Servicio de pago no configurado. Falta MP_ACCESS_TOKEN.' }, 500);
-  }
-
-  // 4) back_urls desde el origen de la request, con fallback.
+  // 2) Origin (para cargar catálogo estático y construir back_urls).
   let origin;
   try {
     origin = new URL(request.url).origin;
@@ -82,7 +28,97 @@ export async function onRequestPost(context) {
     origin = FALLBACK_ORIGIN;
   }
 
-  // 5) Llamada a Mercado Pago con manejo de error controlado.
+  // 3) Body según contrato 03 §3: { cart: [...] } no vacío.
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'El body no es JSON válido' }, 400);
+  }
+
+  const cart = body && typeof body === 'object' && !Array.isArray(body) ? body.cart : null;
+  if (!Array.isArray(cart) || cart.length === 0) {
+    return json({ error: 'El body debe incluir `cart` como array no vacío' }, 400);
+  }
+
+  // 4) Cargar catálogo autoritativo del servidor (nunca confiar en el precio del cliente).
+  let catalog;
+  try {
+    const catalogUrl = new URL('/data/products.json', origin);
+    const catalogRes =
+      env && env.ASSETS && typeof env.ASSETS.fetch === 'function'
+        ? await env.ASSETS.fetch(catalogUrl)
+        : await fetch(catalogUrl);
+    if (!catalogRes.ok) {
+      return json({ error: 'No se pudo cargar el catálogo de productos' }, 500);
+    }
+    catalog = await catalogRes.json();
+  } catch {
+    return json({ error: 'No se pudo cargar el catálogo de productos' }, 500);
+  }
+
+  if (!Array.isArray(catalog)) {
+    return json({ error: 'Catálogo de productos inválido' }, 500);
+  }
+  const productsById = new Map(catalog.map((p) => [p.id, p]));
+
+  const items = [];
+  for (const raw of cart) {
+    const idOk = raw && typeof raw.id === 'string' && raw.id.trim() !== '';
+    if (!idOk) {
+      return json({ error: 'Cada ítem debe tener un `id` válido' }, 400);
+    }
+
+    const product = productsById.get(raw.id);
+    if (!product || typeof product.precio !== 'number' || !Number.isFinite(product.precio) || product.precio <= 0) {
+      return json({ error: `Producto inválido o inexistente: ${raw.id}` }, 400);
+    }
+
+    let quantity = 1;
+    if (raw.quantity !== undefined) {
+      if (typeof raw.quantity !== 'number' || !Number.isInteger(raw.quantity) || raw.quantity < 1) {
+        return json({ error: '`quantity` debe ser un entero positivo (o omitirse)' }, 400);
+      }
+      quantity = raw.quantity;
+    }
+
+    let talle = '';
+    if (raw.talle !== undefined && raw.talle !== '') {
+      const allowedTalles = Array.isArray(product.opciones?.talles) ? product.opciones.talles : [];
+      if (typeof raw.talle !== 'string' || (allowedTalles.length > 0 && !allowedTalles.includes(raw.talle))) {
+        return json({ error: `Talle inválido para ${product.id}` }, 400);
+      }
+      talle = raw.talle;
+    }
+
+    let color = '';
+    if (raw.color !== undefined && raw.color !== '') {
+      const allowedColors = Array.isArray(product.opciones?.colores)
+        ? product.opciones.colores.map((c) => c.nombre)
+        : [];
+      if (typeof raw.color !== 'string' || (allowedColors.length > 0 && !allowedColors.includes(raw.color))) {
+        return json({ error: `Color inválido para ${product.id}` }, 400);
+      }
+      color = raw.color;
+    }
+
+    const specs = [talle, color].filter(Boolean).join(' / ');
+    items.push({
+      id: product.id,
+      title: specs ? `${product.nombre} (${specs})` : product.nombre,
+      quantity,
+      unit_price: product.precio,
+      currency_id: 'ARS',
+    });
+  }
+
+  // 5) Token de Mercado Pago (no exponer el secreto en la respuesta).
+  const mpToken = env.MP_ACCESS_TOKEN;
+  if (!mpToken) {
+    return json({ error: 'Servicio de pago no configurado. Falta MP_ACCESS_TOKEN.' }, 500);
+  }
+
+  // 6) Llamada a Mercado Pago con manejo de error controlado.
   let response;
   try {
     response = await fetch(MP_API, {

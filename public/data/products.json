@@ -57,14 +57,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Blanca", "imagen": "/images/chomba-blanca.png"},
-        {"nombre": "Gris", "imagen": "/images/chomba-gris.png"},
-        {"nombre": "Azul", "imagen": "/images/chomba-azul.png"},
-        {"nombre": "Roja", "imagen": "/images/chomba-roja.png"},
-        {"nombre": "Negra", "imagen": "/images/chomba-negra.png"}
+        {"nombre": "Blanca", "imagen": "/images/chomba-blanca.jpg"},
+        {"nombre": "Gris", "imagen": "/images/chomba-gris.jpg"},
+        {"nombre": "Azul", "imagen": "/images/chomba-azul.jpg"},
+        {"nombre": "Roja", "imagen": "/images/chomba-roja.jpg"},
+        {"nombre": "Negra", "imagen": "/images/chomba-negra.jpg"}
       ]
     },
-    "imagen": "/images/chomba-blanca.png"
+    "imagen": "/images/chomba-blanca.jpg"
   },
   {
     "id": "remera-stoic-01",
@@ -113,7 +113,7 @@
     "nombre": "Remera Temple Stoic",
     "precio": 35000,
     "descripcion": "Remera Stoic Temple - Calidad premium, corte clásico, 100% algodón.",
-    "historia": "De la filosofía stoicidad al estilo urbano: Temple XV fusiona resistencia y estética.",
+    "historia": "De la filosofía estoica al estilo urbano: Temple XV fusiona resistencia y estética.",
     "especificaciones": {
       "material": "100% Algodón Premium",
       "gramaje": "180 GSM"
@@ -121,14 +121,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Roja", "imagen": "/images/temple-roja.png"},
-        {"nombre": "Negra", "imagen": "/images/temple-negra.png"},
-        {"nombre": "Verde", "imagen": "/images/temple-verde.png"},
-        {"nombre": "Azul", "imagen": "/images/temple-azul.png"},
-        {"nombre": "Blanca", "imagen": "/images/temple-blanca.png"}
+        {"nombre": "Roja", "imagen": "/images/temple-roja.jpg"},
+        {"nombre": "Negra", "imagen": "/images/temple-negra.jpg"},
+        {"nombre": "Verde", "imagen": "/images/temple-verde.jpg"},
+        {"nombre": "Azul", "imagen": "/images/temple-azul.jpg"},
+        {"nombre": "Blanca", "imagen": "/images/temple-blanca.jpg"}
       ]
     },
-    "imagen": "/images/temple-roja.png"
+    "imagen": "/images/temple-roja.jpg"
   },
   {
     "id": "remera-memento-mori-01",
@@ -144,14 +144,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Blanco", "imagen": "/images/memento-mori-blanco.png"},
-        {"nombre": "Gris", "imagen": "/images/memento-mori-gris.png"},
-        {"nombre": "Negro", "imagen": "/images/memento-mori-negro.png"},
-        {"nombre": "Rojo", "imagen": "/images/memento-mori-rojo.png"},
-        {"nombre": "Verde", "imagen": "/images/memento-mori-verde.png"}
+        {"nombre": "Blanco", "imagen": "/images/memento-mori-blanco.jpg"},
+        {"nombre": "Gris", "imagen": "/images/memento-mori-gris.jpg"},
+        {"nombre": "Negro", "imagen": "/images/memento-mori-negro.jpg"},
+        {"nombre": "Rojo", "imagen": "/images/memento-mori-rojo.jpg"},
+        {"nombre": "Verde", "imagen": "/images/memento-mori-verde.jpg"}
       ]
     },
-    "imagen": "/images/memento-mori-blanco.png"
+    "imagen": "/images/memento-mori-blanco.jpg"
   },
   {
     "id": "remera-carpe-diem-01",
@@ -167,12 +167,12 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Roja", "imagen": "/images/carpe-diem-rojo.png"},
-        {"nombre": "Negra", "imagen": "/images/carpe-diem-negra.png"},
-        {"nombre": "Verde", "imagen": "/images/carpe-diem-verde.png"}
+        {"nombre": "Roja", "imagen": "/images/carpe-diem-rojo.jpg"},
+        {"nombre": "Negra", "imagen": "/images/carpe-diem-negra.jpg"},
+        {"nombre": "Verde", "imagen": "/images/carpe-diem-verde.jpg"}
       ]
     },
-    "imagen": "/images/carpe-diem-rojo.png"
+    "imagen": "/images/carpe-diem-rojo.jpg"
   },
   {
     "id": "remera-patience-01",

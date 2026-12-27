@@ -56,9 +56,11 @@ export const TEXTOS = {
   ordenExitoSub: "Tu pedido ha sido creado exitosamente",
   carritoVacio: "Tu carrito está vacío",
   carritoVacioDesc: "Agrega productos para verlos aquí",
+  talleRequerido: "Seleccioná un talle para agregar al carrito",
+  pagoFallo: "No se pudo procesar el pago. Probá de nuevo.",
 
   // Navbar
-  logoAlt: "Logo templo xv indumentaria",
+  logoAlt: "Logo Temple XV Indumentaria",
   menuInicio: "Inicio",
   menuProductos: "Productos",
   menuCarrito: "Carrito",
@@ -81,7 +83,7 @@ export const TEXTOS = {
   // Categorías copy
   copyCategorias: {
     essential: {
-      breve: "Essencial para tu día a día. Calidad premium en cada detalle.",
+      breve: "Esencial para tu día a día. Calidad premium en cada detalle.",
       historia: "Las piezas esenciales son el fundamento de un guardarropa que perdura. Diseñadas para acompañarte en cualquier ocasión con estilo sin esfuerzo.",
     },
     oversize: {
@@ -102,5 +104,5 @@ export const TEXTOS = {
   placeholderBusqueda: "Buscar productos, categorías o diseños...",
   altProducto: (c: string) => `Producto de ${c} - Temple XV`,
   altCarousel: (n: number) => `Carrusel ${n} - Temple XV`,
-  newsletterBienvenida: "Gracias por suscribirte. recibirás ofertas exclusivas y novedades primero.",
+  newsletterBienvenida: "Gracias por suscribirte. Recibirás ofertas exclusivas y novedades primero.",
 } as const;

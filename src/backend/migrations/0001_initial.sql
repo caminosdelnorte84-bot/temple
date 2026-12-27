@@ -32,9 +32,8 @@ create table if not exists public.products (
 );
 
 create index if not exists products_categoria_idx on public.products (categoria);
-create index if not exists products_nombre_gin_idx on public.products using gin (nombre);
 create index if not exists products_precio_idx on public.products (precio);
--- búsqueda ilike robusta (el GIN sobre text cubre contención; pg_trgm opcional para prefijos suaves):
+-- búsqueda ilike robusta vía pg_trgm (text no tiene clase GIN por defecto en PostgreSQL):
 create extension if not exists pg_trgm;
 create index if not exists products_nombre_trgm_idx on public.products using gin (nombre gin_trgm_ops);
 
@@ -89,8 +88,8 @@ create table if not exists public.cart_items (
   product_id text not null,                    -- slug o uuid del producto
   nombre text not null default '',
   precio integer not null check (precio > 0),
-  talle text,
-  color text,
+  talle text not null default '',
+  color text not null default '',
   quantity integer not null default 1 check (quantity > 0),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

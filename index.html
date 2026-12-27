@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Temple XV | Indumentaria</title>
+    <title>Temple XV | Indumentaria única, calidad inigualable</title>
+    <meta name="description" content="Indumentaria única con calidad inigualable. Descubre nuestra colección de prendas diseñadas para destacar.">
+    <link rel="canonical" href="https://templexv.com/">
+    <meta property="og:title" content="Temple XV | Indumentaria única, calidad inigualable">
+    <meta property="og:description" content="Indumentaria única con calidad inigualable. Descubre nuestra colección de prendas diseñadas para destacar.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://templexv.com/">
+    <meta property="og:image" content="https://templexv.com/images/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Temple XV">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Temple XV | Indumentaria única, calidad inigualable">
+    <meta name="twitter:description" content="Indumentaria única con calidad inigualable. Descubre nuestra colección de prendas diseñadas para destacar.">
+    <meta name="twitter:image" content="https://templexv.com/images/og-default.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @font-face { font-family: 'Anticva'; src: url('/fonts/Anticva-Regular.otf') format('opentype'); }
@@ -26,7 +41,7 @@
         .carousel-btn.prev { left: 10px; }
         .carousel-btn.next { right: 10px; }
         .carousel-indicators { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
-        .indicator { width: 10px; height: 10px; border-radius: 50%; background: white; cursor: pointer; opacity: 0.5; }
+        .indicator { width: 10px; height: 10px; padding: 0; border: none; border-radius: 50%; background: white; cursor: pointer; opacity: 0.5; }
         .indicator.active { opacity: 1; }
         .slide-cta { background: #fff; color: #000; padding: 0.8rem 1.5rem; border: none; cursor: pointer; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1rem; }
 
@@ -42,9 +57,15 @@
         .selector-btn.active { background: #fff; color: #000; }
         .add-to-cart { background: transparent; border: 1px solid #fff; color: #fff; padding: 1rem 2rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2rem; font-size: 0.7rem; font-family: inherit; margin-top: 1.5rem; }
 
-        #cart-icon { position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; }
-        #cart-overlay { position: fixed; top: 0; right: -100%; width: 350px; height: 100%; background: #000; z-index: 1001; padding: 2rem; transition: right 0.3s; }
+        #cart-icon { position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; color: #fff; padding: 0.55rem 0.9rem; font-family: inherit; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+        #cart-overlay { position: fixed; top: 0; right: -100%; width: 350px; max-width: 100%; height: 100%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; background: #000; border-left: 1px solid rgba(255, 255, 255, 0.12); z-index: 1001; padding: 2rem; transition: right 0.3s; }
         #cart-overlay.open { right: 0; }
+        #cart-overlay .cerrar { align-self: flex-end; background: transparent; border: none; color: #fff; cursor: pointer; font-size: 1.75rem; line-height: 1; padding: 0.25rem 0.5rem; }
+        #cart-items { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+        .cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.9rem; }
+        .remove-item { background: transparent; border: 1px solid #444; color: #fff; cursor: pointer; padding: 0.2rem 0.55rem; font-size: 0.75rem; flex-shrink: 0; }
+        #cart-total { font-size: 1.1rem; padding-top: 0.5rem; }
+        .checkout-btn { background: #fff; color: #000; border: none; padding: 0.9rem 1.5rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.15rem; font-size: 0.75rem; font-family: inherit; }
 
         /* ===== RESPONSIVE BREAKPOINTS ===== */
 
@@ -131,6 +152,8 @@
         .carousel-btn:focus-visible,
         .indicator:focus-visible,
         .checkout-btn:focus-visible,
+        #cart-overlay .cerrar:focus-visible,
+        .remove-item:focus-visible,
         #cart-icon:focus-visible {
             outline: 2px solid #fff;
             outline-offset: 2px;
@@ -138,32 +161,32 @@
     </style>
 </head>
 <body>
-    <div id="cart-icon" onclick="toggleCart()" style="cursor:pointer;"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></div>
-    <div id="cart-overlay">
-        <div style="cursor:pointer; font-size:1.5rem;" class="cerrar">&times;</div>
+    <button type="button" id="cart-icon" aria-label="Abrir carrito" aria-expanded="false" aria-controls="cart-overlay"><i class="fas fa-shopping-cart" aria-hidden="true"></i> <span id="cart-count">0</span></button>
+    <div id="cart-overlay" role="dialog" aria-modal="true" aria-label="Carrito">
+        <button type="button" class="cerrar" aria-label="Cerrar carrito">&times;</button>
         <h2>Tu Carrito</h2>
         <div id="cart-items"></div>
         <div id="cart-total">Total: $0</div>
-        <button class="checkout-btn">Finalizar Compra</button>
+        <button type="button" class="checkout-btn">Finalizar Compra</button>
     </div>
 
     <div class="editorial-carousel">
         <div class="editorial-carousel-inner" id="slider">
-            <div class="editorial-slide" style="background-image: url('/images/page1.png');">
+            <div class="editorial-slide" style="background-image: url('/images/page1.jpg');">
                 <div class="slide-overlay">
                     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
                     <h2>TEMPORADA 2027</h2>
                     <button class="slide-cta" data-filter="essential">Ver Colección</button>
                 </div>
             </div>
-            <div class="editorial-slide" style="background-image: url('/images/page2.png');">
+            <div class="editorial-slide" style="background-image: url('/images/page2.jpg');">
                 <div class="slide-overlay">
                     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
                     <h2>URBAN ESSENTIALS</h2>
                     <button class="slide-cta" data-filter="oversize">Ver Oversize</button>
                 </div>
             </div>
-            <div class="editorial-slide" style="background-image: url('/images/page3.png');">
+            <div class="editorial-slide" style="background-image: url('/images/page3.jpg');">
                 <div class="slide-overlay">
                     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
                     <h2>CLASSIC STYLE</h2>
@@ -177,7 +200,7 @@
                     <button class="slide-cta" data-filter="essential">Conocenos</button>
                 </div>
             </div>
-            <div class="editorial-slide" style="background-image: url('/images/page4.png');">
+            <div class="editorial-slide" style="background-image: url('/images/page4.jpg');">
                 <div class="slide-overlay">
                     <img src="/images/logo-sin-rugby.png" alt="Temple XV Logo" style="max-width: 150px; margin-bottom: 1rem;">
                     <h2>TECHNICAL GEAR</h2>
@@ -192,8 +215,8 @@
                 </div>
             </div>
         </div>
-        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
-        <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+        <button type="button" class="carousel-btn prev" aria-label="Diapositiva anterior">&#10094;</button>
+        <button type="button" class="carousel-btn next" aria-label="Diapositiva siguiente">&#10095;</button>
         <div class="carousel-indicators" id="indicators"></div>
     </div>
 

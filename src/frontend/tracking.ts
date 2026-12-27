@@ -10,7 +10,7 @@ export interface UtmParams {
 }
 
 // Campañas permitidas (de context/05 - no inventar otras)
-export const CAMANAS: Record<string, string[]> = {
+export const CAMPANAS: Record<string, string[]> = {
   "lanzamiento-indumentaria": ["instagram", "facebook"],
   "coleccion-essential": ["instagram", "facebook", "whatsapp"],
   "coleccion-oversize": ["instagram", "facebook"],
@@ -53,14 +53,21 @@ export interface OgTags {
   locale: string;
 }
 
+const SITE_ORIGIN = "https://templexv.com";
+
+function absoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
+  return `${SITE_ORIGIN}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+}
+
 // Etiqueta OG por página (context/05 - Open Graph Tags)
 export function ogPorPagina(tipo: "home" | "producto" | "categoria" | "carrito" | "404", data?: { nombreProducto?: string; categoria?: string; imagenProducto?: string }): OgTags {
-  const base = { locale: "es_AR", image: "/images/og-default.jpg" };
+  const base = { locale: "es_AR", image: absoluteUrl("/images/og-default.jpg") };
   switch (tipo) {
     case "home":
       return { ...base, title: "Temple XV | Indumentaria única, calidad inigualable", description: "Indumentaria única con calidad inigualable. Descubre nuestra colección de prendas diseñadas para destacar.", type: "website" };
     case "producto":
-      return { ...base, title: `${data?.nombreProducto} | Temple XV`, description: `Compra ${data?.nombreProducto} en Temple XV. Calidad premium, diseños únicos y envío seguro.`, image: data?.imagenProducto ?? base.image, type: "product" };
+      return { ...base, title: `${data?.nombreProducto} | Temple XV`, description: `Compra ${data?.nombreProducto} en Temple XV. Calidad premium, diseños únicos y envío seguro.`, image: data?.imagenProducto ? absoluteUrl(data.imagenProducto) : base.image, type: "product" };
     case "categoria":
       return { ...base, title: `${data?.categoria} | Temple XV`, description: `Explora la colección ${data?.categoria} de Temple XV. Estilo único y calidad inigualable.`, type: "website" };
     case "carrito":
@@ -70,22 +77,27 @@ export function ogPorPagina(tipo: "home" | "producto" | "categoria" | "carrito" 
   }
 }
 
-// Inyecta og:tags dinamicamente en document.head (para SPA/HTML sin build server)
+// Inyecta og:tags dinamicamente en document.head usando property="og:*" (estándar Open Graph)
 export function aplicarOgTags(og: OgTags): void {
-  const setMeta = (name: string, content: string) => {
-    let meta = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
+  const imageUrl = absoluteUrl(og.image);
+  const setMeta = (attr: "property" | "name", key: string, content: string) => {
+    let meta = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
     if (!meta) {
       meta = document.createElement("meta");
-      meta.setAttribute("name", name);
+      meta.setAttribute(attr, key);
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", content);
   };
-  setMeta("og:title", og.title);
-  setMeta("og:description", og.description);
-  setMeta("og:image", og.image);
-  setMeta("og:type", og.type);
-  setMeta("og:locale", og.locale);
+  setMeta("property", "og:title", og.title);
+  setMeta("property", "og:description", og.description);
+  setMeta("property", "og:image", imageUrl);
+  setMeta("property", "og:type", og.type);
+  setMeta("property", "og:locale", og.locale);
+  setMeta("property", "og:url", window.location.href);
+  setMeta("name", "twitter:title", og.title);
+  setMeta("name", "twitter:description", og.description);
+  setMeta("name", "twitter:image", imageUrl);
 }
 
 // Eventos de tracking (context/05 - Códigos y Métricas)
