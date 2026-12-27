@@ -17,12 +17,12 @@ values
     '{"material":"100% Algodón Orgánico GOTS","gramaje":"180 GSM"}'::jsonb,
     '{"talles":["S","M","L","XL","XXL","3XL"],
       "colores":[
-        {"nombre":"Blanca","imagen":"/images/essential-white.jpg"},
-        {"nombre":"Gris","imagen":"/images/essential-gray.jpg"},
-        {"nombre":"Azul","imagen":"/images/essential-blue.jpg"},
-        {"nombre":"Negra","imagen":"/images/essential-black.jpg"}
+        {"nombre":"Blanca","imagen":"/images/essential-white.webp"},
+        {"nombre":"Gris","imagen":"/images/essential-gray.webp"},
+        {"nombre":"Azul","imagen":"/images/essential-blue.webp"},
+        {"nombre":"Negra","imagen":"/images/essential-black.webp"}
       ]}'::jsonb,
-    '/images/essential-white.jpg',
+    '/images/essential-white.webp',
     '{"disponible":true,"talles":{"S":10,"M":10,"L":10,"XL":5,"XXL":5,"3XL":3}}'::jsonb,
     now()
   ),
@@ -69,10 +69,10 @@ values
     '{"material":"100% Algodón Premium","gramaje":"240 GSM"}'::jsonb,
     '{"talles":["M","L","XL","XXL"],
       "colores":[
-        {"nombre":"Frente","imagen":"/images/stoic-balance-front.jpg"},
-        {"nombre":"Atrás","imagen":"/images/stoic-balance-tras.jpg"}
+        {"nombre":"Frente","imagen":"/images/stoic-balance-front.webp"},
+        {"nombre":"Atrás","imagen":"/images/stoic-balance-tras.webp"}
       ]}'::jsonb,
-    '/images/stoic-balance-front.jpg',
+    '/images/stoic-balance-front.webp',
     '{"disponible":true,"talles":{"M":5,"L":5,"XL":3,"XXL":3}}'::jsonb,
     now()
   ),
@@ -84,11 +84,11 @@ values
     '{"material":"100% Algodón Premium","gramaje":"240 GSM"}'::jsonb,
     '{"talles":["S","M","L","XL","XXL","3XL"],
       "colores":[
-        {"nombre":"Negro","imagen":"/images/aegis-negra.jpg"},
-        {"nombre":"Blanco","imagen":"/images/aegis-negra.jpg"},
-        {"nombre":"Verde","imagen":"/images/aegis-negra.jpg"}
+        {"nombre":"Negro","imagen":"/images/aegis-negra.webp"},
+        {"nombre":"Blanco","imagen":"/images/aegis-negra.webp"},
+        {"nombre":"Verde","imagen":"/images/aegis-negra.webp"}
       ]}'::jsonb,
-    '/images/aegis-negra.jpg',
+    '/images/aegis-negra.webp',
     '{"disponible":true,"talles":{"S":4,"M":6,"L":6,"XL":4,"XXL":2,"3XL":2}}'::jsonb,
     now()
   ),
@@ -100,9 +100,9 @@ values
     '{"material":"Algodón lavado","gramaje":"Por confirmar"}'::jsonb,
     '{"talles":["S","M","L","XL"],
       "colores":[
-        {"nombre":"Negro lavado","imagen":"/images/musculosa-lavada-negra.jpg"}
+        {"nombre":"Negro lavado","imagen":"/images/musculosa-lavada-negra.webp"}
       ]}'::jsonb,
-    '/images/musculosa-lavada-negra.jpg',
+    '/images/musculosa-lavada-negra.webp',
     '{"disponible":true,"talles":{"S":0,"M":0,"L":0,"XL":0}}'::jsonb,
     now()
   );

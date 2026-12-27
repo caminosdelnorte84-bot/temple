@@ -13,13 +13,13 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Blanca", "imagen": "/images/essential-white.jpg"},
-        {"nombre": "Gris", "imagen": "/images/essential-gray.jpg"},
-        {"nombre": "Azul", "imagen": "/images/essential-blue.jpg"},
-        {"nombre": "Negra", "imagen": "/images/essential-black.jpg"}
+        {"nombre": "Blanca", "imagen": "/images/essential-white.webp"},
+        {"nombre": "Gris", "imagen": "/images/essential-gray.webp"},
+        {"nombre": "Azul", "imagen": "/images/essential-blue.webp"},
+        {"nombre": "Negra", "imagen": "/images/essential-black.webp"}
       ]
     },
-    "imagen": "/images/essential-white.jpg"
+    "imagen": "/images/essential-white.webp"
   },
   {
     "id": "remera-oversize-01",
@@ -35,14 +35,14 @@
     "opciones": {
       "talles": ["M", "L", "XL", "XXL"],
       "colores": [
-        {"nombre": "Blanca", "imagen": "/images/over-blanco.jpg"},
-        {"nombre": "Negra", "imagen": "/images/over-negro.jpg"},
-        {"nombre": "Gris Topo", "imagen": "/images/over-gris-topo.jpg"},
-        {"nombre": "Melange", "imagen": "/images/over-melange.jpg"},
-        {"nombre": "Roja", "imagen": "/images/over-rojo.jpg"}
+        {"nombre": "Blanca", "imagen": "/images/over-blanco.webp"},
+        {"nombre": "Negra", "imagen": "/images/over-negro.webp"},
+        {"nombre": "Gris Topo", "imagen": "/images/over-gris-topo.webp"},
+        {"nombre": "Melange", "imagen": "/images/over-melange.webp"},
+        {"nombre": "Roja", "imagen": "/images/over-rojo.webp"}
       ]
     },
-    "imagen": "/images/over-blanco.jpg"
+    "imagen": "/images/over-blanco.webp"
   },
   {
     "id": "chomba-pique-01",
@@ -58,14 +58,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Blanca", "imagen": "/images/chomba-blanca.jpg"},
-        {"nombre": "Gris", "imagen": "/images/chomba-gris.jpg"},
-        {"nombre": "Azul", "imagen": "/images/chomba-azul.jpg"},
-        {"nombre": "Roja", "imagen": "/images/chomba-roja.jpg"},
-        {"nombre": "Negra", "imagen": "/images/chomba-negra.jpg"}
+        {"nombre": "Blanca", "imagen": "/images/chomba-blanca.webp"},
+        {"nombre": "Gris", "imagen": "/images/chomba-gris.webp"},
+        {"nombre": "Azul", "imagen": "/images/chomba-azul.webp"},
+        {"nombre": "Roja", "imagen": "/images/chomba-roja.webp"},
+        {"nombre": "Negra", "imagen": "/images/chomba-negra.webp"}
       ]
     },
-    "imagen": "/images/chomba-blanca.jpg"
+    "imagen": "/images/chomba-blanca.webp"
   },
   {
     "id": "remera-stoic-01",
@@ -81,11 +81,11 @@
     "opciones": {
       "talles": ["M", "L", "XL", "XXL"],
       "colores": [
-        {"nombre": "Frente", "imagen": "/images/stoic-balance-front.jpg"},
-        {"nombre": "Atrás", "imagen": "/images/stoic-balance-tras.jpg"}
+        {"nombre": "Frente", "imagen": "/images/stoic-balance-front.webp"},
+        {"nombre": "Atrás", "imagen": "/images/stoic-balance-tras.webp"}
       ]
     },
-    "imagen": "/images/stoic-balance-front.jpg"
+    "imagen": "/images/stoic-balance-front.webp"
   },
   {
     "id": "remera-aegis-1773",
@@ -101,12 +101,12 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Negro", "imagen": "/images/aegis-negra.jpg"},
-        {"nombre": "Blanco", "imagen": "/images/aegis-negra.jpg"},
-        {"nombre": "Verde", "imagen": "/images/aegis-negra.jpg"}
+        {"nombre": "Negro", "imagen": "/images/aegis-negra.webp"},
+        {"nombre": "Blanco", "imagen": "/images/aegis-negra.webp"},
+        {"nombre": "Verde", "imagen": "/images/aegis-negra.webp"}
       ]
     },
-    "imagen": "/images/aegis-negra.jpg"
+    "imagen": "/images/aegis-negra.webp"
   },
   {
     "id": "temple-stoic-01",
@@ -122,14 +122,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Roja", "imagen": "/images/temple-roja.jpg"},
-        {"nombre": "Negra", "imagen": "/images/temple-negra.jpg"},
-        {"nombre": "Verde", "imagen": "/images/temple-verde.jpg"},
-        {"nombre": "Azul", "imagen": "/images/temple-azul.jpg"},
-        {"nombre": "Blanca", "imagen": "/images/temple-blanca.jpg"}
+        {"nombre": "Roja", "imagen": "/images/temple-roja.webp"},
+        {"nombre": "Negra", "imagen": "/images/temple-negra.webp"},
+        {"nombre": "Verde", "imagen": "/images/temple-verde.webp"},
+        {"nombre": "Azul", "imagen": "/images/temple-azul.webp"},
+        {"nombre": "Blanca", "imagen": "/images/temple-blanca.webp"}
       ]
     },
-    "imagen": "/images/temple-roja.jpg"
+    "imagen": "/images/temple-roja.webp"
   },
   {
     "id": "remera-memento-mori-01",
@@ -145,14 +145,14 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Blanco", "imagen": "/images/memento-mori-blanco.jpg"},
-        {"nombre": "Gris", "imagen": "/images/memento-mori-gris.jpg"},
-        {"nombre": "Negro", "imagen": "/images/memento-mori-negro.jpg"},
-        {"nombre": "Rojo", "imagen": "/images/memento-mori-rojo.jpg"},
-        {"nombre": "Verde", "imagen": "/images/memento-mori-verde.jpg"}
+        {"nombre": "Blanco", "imagen": "/images/memento-mori-blanco.webp"},
+        {"nombre": "Gris", "imagen": "/images/memento-mori-gris.webp"},
+        {"nombre": "Negro", "imagen": "/images/memento-mori-negro.webp"},
+        {"nombre": "Rojo", "imagen": "/images/memento-mori-rojo.webp"},
+        {"nombre": "Verde", "imagen": "/images/memento-mori-verde.webp"}
       ]
     },
-    "imagen": "/images/memento-mori-blanco.jpg"
+    "imagen": "/images/memento-mori-blanco.webp"
   },
   {
     "id": "remera-carpe-diem-01",
@@ -168,12 +168,12 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Roja", "imagen": "/images/carpe-diem-rojo.jpg"},
-        {"nombre": "Negra", "imagen": "/images/carpe-diem-negra.jpg"},
-        {"nombre": "Verde", "imagen": "/images/carpe-diem-verde.jpg"}
+        {"nombre": "Roja", "imagen": "/images/carpe-diem-rojo.webp"},
+        {"nombre": "Negra", "imagen": "/images/carpe-diem-negra.webp"},
+        {"nombre": "Verde", "imagen": "/images/carpe-diem-verde.webp"}
       ]
     },
-    "imagen": "/images/carpe-diem-rojo.jpg"
+    "imagen": "/images/carpe-diem-rojo.webp"
   },
   {
     "id": "remera-patience-01",
@@ -189,13 +189,13 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL", "XXL", "3XL"],
       "colores": [
-        {"nombre": "Azul", "imagen": "/images/patience-azul.jpeg"},
-        {"nombre": "Blanca", "imagen": "/images/patience-blanca-frente.jpeg"},
-        {"nombre": "Negra", "imagen": "/images/patience-negra.jpeg"},
-        {"nombre": "Bordo", "imagen": "/images/patience-bordo.jpeg"}
+        {"nombre": "Azul", "imagen": "/images/patience-azul.webp"},
+        {"nombre": "Blanca", "imagen": "/images/patience-blanca-frente.webp"},
+        {"nombre": "Negra", "imagen": "/images/patience-negra.webp"},
+        {"nombre": "Bordo", "imagen": "/images/patience-bordo.webp"}
       ]
     },
-    "imagen": "/images/patience-azul.jpeg"
+    "imagen": "/images/patience-azul.webp"
   },
   {
     "id": "musculosa-oversize-lavada-01",
@@ -211,9 +211,9 @@
     "opciones": {
       "talles": ["S", "M", "L", "XL"],
       "colores": [
-        {"nombre": "Negro lavado", "imagen": "/images/musculosa-lavada-negra.jpg"}
+        {"nombre": "Negro lavado", "imagen": "/images/musculosa-lavada-negra.webp"}
       ]
     },
-    "imagen": "/images/musculosa-lavada-negra.jpg"
+    "imagen": "/images/musculosa-lavada-negra.webp"
   }
 ]
